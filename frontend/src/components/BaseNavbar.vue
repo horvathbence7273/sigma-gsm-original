@@ -1,7 +1,7 @@
 <template>
     <nav class="navbar navbar-expand-lg navbar-dark bg-black">
         <div class="container-fluid">
-            <RouterLink class="navbar-brand " :to="{name: 'home'}"><span><img src="../assets/images/Logo.png" alt="Logo" width="40px"></span></RouterLink>
+            <RouterLink class="navbar-brand " :to="{name: 'home'}"><span><img src="../assets/images/Logo.png" alt="Logo" width="35px"></span></RouterLink>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
                 aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
