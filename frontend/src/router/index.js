@@ -8,6 +8,16 @@ export const router = createRouter({
       path: '/',
       name: 'home',
       component: () => import('@pages/HomePage.vue'),
+    },
+    {
+      path: '/Repair',
+      name: 'repair',
+      component: () => import('@pages/PhoneRepair.vue'),
+    },
+    {
+      path: '/Shop',
+      name: 'shop',
+      component: () => import('@pages/PhoneShop.vue'),
     }
   ]
 })
