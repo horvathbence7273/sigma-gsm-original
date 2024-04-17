@@ -23,7 +23,7 @@
                         </li>
                     </ul>
                 </div>
-                <RouterLink class="nav-link" :to="{name: 'home'}">Login</RouterLink>
+                <RouterLink class="nav-link" :to="{name: 'login'}">Login</RouterLink>
             </div>
         </div>
     </nav>

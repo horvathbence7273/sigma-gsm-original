@@ -1,5 +1,11 @@
 @import '~bootstrap/scss/bootstrap';
 
+$input-style: (
+    border-radius: 10px,
+    height: 50px,
+    width: 250px
+);
+
 #app {
   height: 100vh;
   display: flex;
@@ -26,4 +32,48 @@ nav a{
 li a{
   margin-right: 20px;
   margin-left: 20px;
+}
+.d-flex.align-items-center.justify-content-center {
+  height: 100%;
+}
+.d-flex.align-items-center.justify-content-center h1{
+  padding-left: 30px;
+  color: white;
+  font-size: 75px;
+}
+form p{
+  margin-top: 0px;
+  padding-top: 0px;
+  margin-bottom: 30px;
+}
+form h2{
+  padding-bottom: 0px;
+  margin-bottom: 0px;
+  font-weight: 700;
+}
+.form-input{
+  background-color: #EBEAEA;
+  border: none;
+  border-radius: map-get($input-style, border-radius);
+  height: map-get($input-style, height);
+  width: map-get($input-style, width);
+  padding-left: 15%;
+}
+.login-btn{
+  border-radius: map-get($input-style, border-radius);
+  height: map-get($input-style, height);
+  width: map-get($input-style, width);
+  background-color: transparent;
+  border: 1px solid black;
+  overflow: hidden;
+  transition: color 0.4s ease-in-out;
+}
+span p{
+  font-size: smaller;
+}
+p>a{
+  color: red;
+}
+.logo{
+  text-decoration: none;
 }
