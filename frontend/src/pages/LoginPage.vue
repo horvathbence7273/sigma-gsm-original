@@ -1,12 +1,12 @@
 <template>
     <div class="container-fluid p-0">
         <div class="row g-0">
-            <div class="col-sm-6 col-md-6 col-lg-6 full-height" style="background-color: black;height: 100vh;">
+            <div class="col-sm-6 col-md-6 col-lg-6 full-height loginlogobig">
                 <div class="d-flex align-items-center justify-content-center">
-                    <span><img src="../assets/images/Logo.png" alt="Logo"></span><RouterLink class="logo" :to="{name: 'home'}"><h1>SIGMA</h1></RouterLink>
+                    <span><img src="../assets/images/Logo.png" alt="Logo"></span><RouterLink class="logo" :to="{name: 'home'}"><h1>Sigma</h1></RouterLink>
                 </div> 
             </div>
-            <div class="col-sm-6 col-md-6 col-lg-6 full-height" style="background-color: white;height: 100vh;">
+            <div class="col-sm-12 col-md-6 col-lg-6 full-height loginform">
                 <div class="d-flex align-items-center justify-content-center">
                     <form>
                         <h2>Hello there!</h2>
@@ -17,8 +17,8 @@
                         <div class="mb-3">
                             <input type="password" class="form-input" id="password" placeholder="Password">
                         </div>
-                        <button type="submit" class="login-btn">Submit</button>
-                        <span><p>Not a member yet? <RouterLink :to="{name: 'login'}">Register</RouterLink></p></span>
+                        <button type="submit" class="login-btn-black">Submit</button>
+                        <span><p>Not a member yet? <RouterLink :to="{name: 'register'}">Register</RouterLink></p></span>
                     </form>
                 </div> 
             </div>

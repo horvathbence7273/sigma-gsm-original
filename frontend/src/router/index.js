@@ -23,6 +23,11 @@ export const router = createRouter({
       path: '/Login',
       name: 'login',
       component: () => import('@pages/LoginPage.vue'),
+    },
+    {
+      path: '/Register',
+      name: 'register',
+      component: () => import('@pages/RegisterPage.vue'),
     }
   ]
 })

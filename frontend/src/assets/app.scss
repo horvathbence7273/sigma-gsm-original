@@ -59,7 +59,7 @@ form h2{
   width: map-get($input-style, width);
   padding-left: 15%;
 }
-.login-btn{
+.login-btn-black{
   border-radius: map-get($input-style, border-radius);
   height: map-get($input-style, height);
   width: map-get($input-style, width);
@@ -67,6 +67,16 @@ form h2{
   border: 1px solid black;
   overflow: hidden;
   transition: color 0.4s ease-in-out;
+}
+.login-btn-white{
+  border-radius: map-get($input-style, border-radius);
+  height: map-get($input-style, height);
+  width: map-get($input-style, width);
+  background-color: transparent;
+  border: 1px solid white;
+  overflow: hidden;
+  transition: color 0.4s ease-in-out;
+  color: white;
 }
 span p{
   font-size: smaller;
@@ -76,4 +86,43 @@ p>a{
 }
 .logo{
   text-decoration: none;
+}
+.registerform{
+  background-color: black;
+  height: 100vh;
+  color:white;
+}
+.registerlogobig{
+  background-color: white;
+  height: 100vh;
+}
+.registerlogosmall{
+  display: none;
+}
+.loginform{
+  background-color: white;
+  height: 100vh;
+  color:black;
+}
+.loginlogobig{
+  background-color: black;
+  height: 100vh;
+}
+.loginlogosmall{
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  .registerlogobig {
+    display: none;
+  }
+  .registerlogosmall {
+
+  }
+  .loginlogobig {
+    display: none;
+  }
+  .loginlogosmall {
+
+  }
 }
