@@ -1,5 +1,26 @@
 @import '~bootstrap/scss/bootstrap';
 
+@media screen and (max-width: 767px) {
+  .registerlogobig {
+    display: none;
+  }
+  .registerlogosmall {
+
+  }
+  .loginlogobig {
+    display: none;
+  }
+  .loginlogosmall {
+
+  }
+  
+}
+@media screen and (max-width: 991px){
+  .footer{
+    display: none;
+  }
+}
+
 $input-style: (
     border-radius: 10px,
     height: 50px,
@@ -65,7 +86,7 @@ form h2{
   border-radius: map-get($input-style, border-radius);
   height: map-get($input-style, height);
   width: map-get($input-style, width);
-  background-color: transparent;
+  background-color: white;
   border: 1px solid black;
   overflow: hidden;
   transition: color 0.4s ease-in-out;
@@ -74,7 +95,7 @@ form h2{
   border-radius: map-get($input-style, border-radius);
   height: map-get($input-style, height);
   width: map-get($input-style, width);
-  background-color: transparent;
+  background-color: black;
   border: 1px solid white;
   overflow: hidden;
   transition: color 0.4s ease-in-out;
@@ -114,20 +135,6 @@ p>a{
   display: none;
 }
 
-@media screen and (max-width: 767px) {
-  .registerlogobig {
-    display: none;
-  }
-  .registerlogosmall {
-
-  }
-  .loginlogobig {
-    display: none;
-  }
-  .loginlogosmall {
-
-  }
-}
 .shopcard{
   padding: 20px;
   text-align: center;
@@ -155,4 +162,18 @@ p>a{
   background-color: transparent;
   border: 2px solid blue;
   color: blue;
+}
+footer {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 300px;
+  background-color: black;
+  color: white;
+  text-align: center;
+}
+.footerimg{
+    width: 200px;
+    height: 200px;
 }
