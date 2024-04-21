@@ -2,6 +2,9 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\PhoneController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,3 +20,13 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+Route::post('users/login',[AuthController::class, "authenticate"])->name("users.login");
+Route::post('users/register',[RegisterController::class, "store"])->name("users.register");
+
+
+Route::get('phones', [PhoneController::class,"index"])->name("phones.index");
+Route::get('phones/{id}', [PhoneController::class,"show"])->name("phones.show")->whereNumber("id");
+Route::middleware('auth:sanctum')->post('phones', [PhoneController::class,"store"])->name("phones.store");
+Route::middleware('auth:sanctum')->put('phones/{id}', [PhoneController::class,"update"])->name("phones.update")->whereNumber("id");
+Route::middleware('auth:sanctum')->delete('phones/{id}', [PhoneController::class,"destroy"])->name("phones.destroy")->whereNumber("id");

@@ -2,8 +2,9 @@
 
 namespace App\Providers;
 
-// use Illuminate\Support\Facades\Gate;
+use App\Models\User;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Gate;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -21,6 +22,17 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Gate::define('phones.store', function (User $user) {
+            return $user->auth_level >= 2;
+        });
+
+        Gate::define('phones.update', function (User $user) {
+            return $user->auth_level >= 2;
+        });
+
+        Gate::define('phones.destroy', function (User $user) {
+            return $user->auth_level >= 3;
+        });
+        
     }
 }
