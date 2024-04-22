@@ -5,13 +5,13 @@
                 <div class="col-lg-4 col-md-12 text-center pt-5 px-2 buy">
                     <h1>Get a phone</h1>
                     <p>Need a better phone than your current one,<br>or as a gift for someone?<br>Have a look at the store!</p>
-                    <button type="button" class="login-btn-black">Go to the store</button>
+                    <RouterLink class="nav-link" :to="{name: 'shop'}"><button type="button" class="login-btn-black">Go to the store</button></RouterLink>
                 </div>
-                <div class="col-lg-4 col-md-6 text-center py-5 hpimg"><img src="../assets/images/transparent.webp" alt="transparent" srcset="" height="500px" width="300px"></div>
+                <div class="col-lg-4 col-md-6 text-center py-5 hpimg"><img src="../assets/images/transparent.webp" alt="transparent" srcset="" height="500px" width="250px"></div>
                 <div class="col-lg-4 col-md-12 text-center pt-5 px-1 repair">
                     <h1>Repair a phone</h1>
                     <p>Got you have a broken phone?<br>Send it to us, and <br>our professionals will fix it for you!</p>
-                    <button type="button" class="login-btn-white">Fill out the form</button>
+                    <RouterLink class="nav-link" :to="{name: 'repair'}"><button type="button" class="login-btn-white">Fill out the form</button></RouterLink>
                 </div>
             </div>
         </div>
