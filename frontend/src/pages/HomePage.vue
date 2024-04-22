@@ -9,14 +9,15 @@
                 </div>
                 <div class="col-4 text-center py-5"><img src="../assets/images/transparent.webp" alt="transparent" srcset="" height="500px" width="300px"></div>
                 <div class="col-4 text-start pt-5 px-1">
-                    <h1>Get a phone</h1>
+                    <h1>Repair a phone</h1>
                     <p>Some text that will later be added blablablaatihihgihviehgohborehboenbenbeinbpkenhprenh</p>
-                    <button type="button" class="login-btn-black">Go to the store</button>
+                    <button type="button" class="login-btn-white">Go to the store</button>
                 </div>
             </div>
         </div>
-        <BaseFooter />
+        
     </BaseLayout>
+    <BaseFooter />
 </template>
 <script>
 import BaseLayout from '@layouts/BaseLayout.vue';

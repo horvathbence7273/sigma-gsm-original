@@ -175,14 +175,11 @@ p>a{
   color: blue;
 }
 footer {
-  position: fixed;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 220px;
   background-color: black;
-  color: white;
-  text-align: center;
+  color: white !important;
+}
+footer a{
+  color: rgba(255, 255, 255, 0.658) !important;
 }
 .footerimg{
   margin: 10px;
