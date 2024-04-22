@@ -4,17 +4,26 @@
   .registerlogobig {
     display: none;
   }
-  .registerlogosmall {
-
-  }
   .loginlogobig {
     display: none;
   }
-  .loginlogosmall {
-
-  }
   
 }
+@media screen and (min-width: 767px){
+  .loginlogosmall img{
+    display: none;
+  }
+  .loginlogosmall h2{
+    display: none;
+  }
+  .registerlogosmall img{
+    display: none;
+  }
+  .registerlogosmall h2{
+    display: none;
+  }
+}
+
 @media screen and (max-width: 991px){
   .footer{
     display: none;
@@ -131,7 +140,16 @@ p>a{
   height: 100vh;
 }
 .registerlogosmall{
-  display: none;
+  position: absolute;
+  left: 50%;
+  margin-left: -80px;
+  top: 20%;
+  margin-top: -100px;
+}
+.registerlogosmall h2{
+  background-color: black;
+  color: white;
+  font-size: 40px;
 }
 .loginform{
   background-color: white;
@@ -143,9 +161,21 @@ p>a{
   height: 100vh;
 }
 .loginlogosmall{
-  display: none;
+  position: absolute;
+  left: 50%;
+  margin-left: -80px;
+  top: 20%;
+  margin-top: -100px;
 }
-
+.loginlogosmall h2{
+  background-color: white;
+  color: black;
+  font-size: 40px;
+}
+.smalllogotext{
+  margin-top: 5px;
+  margin-left: 5px;
+}
 .shopcard{
   padding: 20px;
   text-align: center;
@@ -177,6 +207,7 @@ p>a{
 footer {
   background-color: black;
   color: white !important;
+  width: auto;
 }
 footer a{
   color: rgba(255, 255, 255, 0.658) !important;
@@ -194,6 +225,21 @@ footer a{
   border: 1px solid black;
   color: black;
 }
-#app{
-  overflow: hidden;
+.repair{
+  color: white;
+  background-color: black;
+  border: 1px solid white;
+  border-radius: 10px;
+  margin-top: 15%;
+  padding: 20px;
+  height: 30%;
+}
+.buy{
+  color: black;
+  background-color: white;
+  border: 1px solid black;
+  border-radius: 10px;
+  margin-top: 15%;
+  padding: 20px;
+  height: 30%;
 }

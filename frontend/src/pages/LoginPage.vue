@@ -8,6 +8,9 @@
             </div>
             <div class="col-sm-12 col-md-6 col-lg-6 full-height loginform">
                 <div class="d-flex align-items-center justify-content-center">
+                    <div class="loginlogosmall d-flex">
+                        <img src="../assets/images/Logo_fekete.png" alt="Logo" height="65px" width="45px"><RouterLink class="logo" :to="{name: 'home'}"><h2 class="smalllogotext">Sigma</h2></RouterLink>
+                    </div>
                     <form>
                         <h2>Hello there!</h2>
                         <p>We're glad to see you back.</p>

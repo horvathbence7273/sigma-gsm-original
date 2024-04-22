@@ -6,12 +6,12 @@
                     <span><img src="../assets/images/Logo_fekete.png" alt="Logo"></span><RouterLink class="logo" :to="{name: 'home'}"><h1 style="color:black;">Sigma</h1></RouterLink>
                 </div> 
             </div>
-            
             <div class="col-sm-12 col-md-6 col-lg-6 full-height registerform">
                 <div class="d-flex align-items-center justify-content-center">
-                    
+                    <div class="registerlogosmall d-flex">
+                        <img src="../assets/images/Logo.png" alt="Logo" height="65px" width="45px"><RouterLink class="logo" :to="{name: 'home'}"><h2 class="smalllogotext">Sigma</h2></RouterLink>
+                    </div>
                     <form>
-                        
                         <h2>Hello there!</h2>
                         <p>Sign up to become a member.</p>
                         <div class="mb-3">
