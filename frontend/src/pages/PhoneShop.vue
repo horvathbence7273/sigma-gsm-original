@@ -1,8 +1,32 @@
 <template>
     <BaseLayout>
-        <h1>Shop*</h1>
         <div class="row">
-            <BaseCard />
+            <div class="input-group m-2 pe-4" style="width: 500px;">
+                <label class="input-group-text" for="inputGroupSelect01">Filtering</label>
+                <select class="form-select" id="inputGroupSelect01">
+                    <option selected>Default</option>
+                    <option value="1">Price ascending</option>
+                    <option value="2">Price descending</option>
+                    <option value="3">Name ascending</option>
+                    <option value="4">Name descending</option>
+                    <option value="5">Newest</option>
+                    <option value="6">Oldest</option>
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <BaseCard />
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <BaseCard />
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <BaseCard />
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <BaseCard />
+            </div>
         </div>
     </BaseLayout>
 </template>

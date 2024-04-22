@@ -20,6 +20,7 @@ return new class extends Migration
             $table->integer("RAM");
             $table->string("colorOptions");
             $table->integer("price");
+            $table->timestamps();
         });
     }
 

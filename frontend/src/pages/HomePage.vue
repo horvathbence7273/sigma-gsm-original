@@ -1,15 +1,14 @@
 <template>
     <BaseLayout>
-        <h1>Home*</h1>
         <div class="container">
             <div class="row">
-                <div class="col-5">
+                <div class="col-4 text-end pt-5 px-2">
                     <h1>Get a phone</h1>
                     <p>Some text that will later be added blablablaatihihgihviehgohborehboenbenbeinbpkenhprenh</p>
                     <button type="button" class="login-btn-black">Go to the store</button>
                 </div>
-                <div class="col-2"><img src="../assets/images/placeholder.png" alt="example phone" srcset="" height="500px" width="300px"></div>
-                <div class="col-5">
+                <div class="col-4 text-center"><img src="../assets/images/placeholder.png" alt="example phone" srcset="" height="500px" width="300px"></div>
+                <div class="col-4 text-start pt-5 px-1">
                     <h1>Get a phone</h1>
                     <p>Some text that will later be added blablablaatihihgihviehgohborehboenbenbeinbpkenhprenh</p>
                     <button type="button" class="login-btn-black">Go to the store</button>

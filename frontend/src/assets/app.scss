@@ -44,6 +44,7 @@ body{
 nav{
   font-size: large;
   letter-spacing: 1px;
+  z-index: 1;
 }
 .router-link-active{
   font-weight: 800;
@@ -100,6 +101,16 @@ form h2{
   overflow: hidden;
   transition: color 0.4s ease-in-out;
   color: white;
+}
+.login-btn-white:hover{
+  background-color: white;
+  color: black;
+  border: black;
+}
+.login-btn-black:hover{
+  background-color: black;
+  color: white;
+  border: white;
 }
 span p{
   font-size: smaller;
@@ -176,4 +187,12 @@ footer {
 .footerimg{
     width: 200px;
     height: 200px;
+}
+.dropdown-btn{
+  border-radius: map-get($input-style, border-radius);
+  height: map-get($input-style, height);
+  width: map-get($input-style, width);
+  background-color: white;
+  border: 1px solid black;
+  color: black;
 }
