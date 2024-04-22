@@ -18,9 +18,6 @@
                         <li class="nav-item">
                             <RouterLink class="nav-link" :to="{name: 'repair'}">Repair</RouterLink>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" >FAQ</a>
-                        </li>
                     </ul>
                 </div>
                 <RouterLink class="nav-link" :to="{name: 'login'}">Login</RouterLink>
