@@ -1,7 +1,8 @@
 <template>
     <BaseLayout>
-        <div class="row">
-            <div class="input-group m-2 pe-4" style="width: 500px;">
+        <div class="d-flex flex-row-reverse">
+            <div class="">
+                <div class="input-group m-2 pe-4" style="width: 300px;">
                 <label class="input-group-text" for="inputGroupSelect01">Filtering</label>
                 <select class="form-select" id="inputGroupSelect01">
                     <option selected>Default</option>
@@ -12,6 +13,7 @@
                     <option value="5">Newest</option>
                     <option value="6">Oldest</option>
                 </select>
+                </div>
             </div>
         </div>
         <div class="row">
