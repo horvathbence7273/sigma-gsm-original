@@ -22,7 +22,13 @@ class PhoneRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name' => 'required|string|max:255',
+            'manufacturer' => 'required|string|max:50',
+            'operatingSystem' => 'required|string|max:20',
+            'batteryCapacity' => 'required|integer|min:0',
+            'RAM' => 'required|integer|min:0',
+            'colorOptions' => 'required|string',
+            'price' => 'required|integer|min:0'
         ];
     }
 }

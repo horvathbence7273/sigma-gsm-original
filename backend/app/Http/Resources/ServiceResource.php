@@ -19,9 +19,7 @@ class ServiceResource extends JsonResource
             'name' => $this->name,
             'description' => $this->description,
             'price' => $this->price,
-            'estimated_time' => $this->estimated_time,
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at
+            'estimated_time' => $this->estimated_time
         ];
     }
 }

@@ -14,6 +14,15 @@ class PhoneResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'manufacturer' => $this->manufacturer,
+            'operatingSystem' => $this->operatingSystem,
+            'batteryCapacity' => $this->batteryCapacity,
+            'RAM' => $this->RAM,
+            'colorOptions' => $this->colorOptions,
+            'price' => $this->price
+        ];
     }
 }
