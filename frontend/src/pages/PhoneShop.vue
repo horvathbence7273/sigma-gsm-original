@@ -17,8 +17,8 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-lg-4 col-md-4 col-sm-12">
-                <BaseCard />
+            <div v-for="phone in phones" :key="phone.id" class="col-lg-4 col-md-4 col-sm-12">
+                <BaseCard :name="phone.name" :price="phone.price" />
             </div>
             <div class="col-lg-4 col-md-4 col-sm-12">
                 <BaseCard />
@@ -35,8 +35,13 @@
 <script>
 import BaseLayout from '@layouts/BaseLayout.vue';
 import BaseCard from '@components/BaseCard.vue'
+import { usePhoneStore } from '@stores/PhoneStore.js'
+import {mapState} from "pinia"
 
 export default {
+    computed:{
+        ...mapState(usePhoneStore, ["phones"])
+    },
     components:{
         BaseLayout,
         BaseCard
