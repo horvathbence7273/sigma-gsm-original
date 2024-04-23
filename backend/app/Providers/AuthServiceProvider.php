@@ -34,5 +34,16 @@ class AuthServiceProvider extends ServiceProvider
             return $user->auth_level >= 3;
         });
         
+        Gate::define('services.store', function (User $user) {
+            return $user->auth_level >= 2;
+        });
+
+        Gate::define('services.update', function (User $user) {
+            return $user->auth_level >= 2;
+        });
+
+        Gate::define('services.destroy', function (User $user) {
+            return $user->auth_level >= 3;
+        });
     }
 }

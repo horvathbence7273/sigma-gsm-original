@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\PhoneController;
+use App\Http\Controllers\ServiceController;
 
 /*
 |--------------------------------------------------------------------------
@@ -30,3 +31,9 @@ Route::get('phones/{id}', [PhoneController::class,"show"])->name("phones.show")-
 Route::middleware('auth:sanctum')->post('phones', [PhoneController::class,"store"])->name("phones.store");
 Route::middleware('auth:sanctum')->put('phones/{id}', [PhoneController::class,"update"])->name("phones.update")->whereNumber("id");
 Route::middleware('auth:sanctum')->delete('phones/{id}', [PhoneController::class,"destroy"])->name("phones.destroy")->whereNumber("id");
+
+Route::get('services', [ServiceController::class,"index"])->name("services.index");
+Route::get('services/{id}', [ServiceController::class,"show"])->name("services.show")->whereNumber("id");
+Route::middleware('auth:sanctum')->post('services', [ServiceController::class,"store"])->name("services.store");
+Route::middleware('auth:sanctum')->put('services/{id}', [ServiceController::class,"update"])->name("services.update")->whereNumber("id");
+Route::middleware('auth:sanctum')->delete('services/{id}', [ServiceController::class,"destroy"])->name("services.destroy")->whereNumber("id");
