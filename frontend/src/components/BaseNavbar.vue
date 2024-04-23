@@ -1,5 +1,5 @@
 <template>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-black">
+    <nav class="navbar navbar-expand-lg bg-black">
         <div class="container-fluid">
             <span><img src="../assets/images/Logo.png" alt="Logo" width="35px"></span>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
@@ -8,7 +8,7 @@
             </button>
             <div class="collapse navbar-collapse " id="navbarNavDropdown">
                 <div class="mx-auto">
-                    <ul class="navbar-nav me-auto order-0 ">
+                    <ul class="navbar-nav me-auto order-0">
                         <li class="nav-item">
                             <RouterLink class="nav-link" :to="{name: 'home'}">Home</RouterLink>
                         </li>
