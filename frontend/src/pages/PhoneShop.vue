@@ -20,15 +20,6 @@
             <div v-for="phone in phones" :key="phone.id" class="col-lg-4 col-md-4 col-sm-12">
                 <BaseCard :phone="phone" />
             </div>
-            <div class="col-lg-4 col-md-4 col-sm-12">
-                <BaseCard />
-            </div>
-            <div class="col-lg-4 col-md-4 col-sm-12">
-                <BaseCard />
-            </div>
-            <div class="col-lg-4 col-md-4 col-sm-12">
-                <BaseCard />
-            </div>
         </div>
     </BaseLayout>
 </template>
