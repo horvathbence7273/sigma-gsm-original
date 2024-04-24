@@ -181,8 +181,13 @@ p>a{
   text-align: center;
   border: 3px solid grey;
   border-radius: 5px;
+  transition: transform 0.3s ease;
 }
-.shopcard h2{
+.shopcard:hover {
+  border: 3px solid blue;
+  transform: translateY(-10px); 
+}
+.shopcard h3{
   margin-top: 7%;
   padding-top: 5%;
   border-top: 2px solid black;
@@ -200,9 +205,16 @@ p>a{
   border-radius: map-get($input-style, border-radius);
   height: map-get($input-style, height);
   width: 70%;
-  background-color: transparent;
+  overflow: hidden;
+  transition: color 0.4s ease-in-out;
   border: 2px solid blue;
   color: blue;
+}
+.detail-btn:hover{
+  background-color: blue;
+}
+.detail-btn:hover a{
+  color: white;
 }
 footer {
   background-color: black;
