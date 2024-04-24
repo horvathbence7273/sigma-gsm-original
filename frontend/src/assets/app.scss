@@ -219,7 +219,7 @@ p>a{
 footer {
   background-color: black;
   color: white !important;
-  width: 101%;
+  width: 105%;
   position: fixed;
   bottom: 0;
 }
@@ -273,6 +273,12 @@ li.formkit-option{
   padding-left: 0px;
 }
 .repairform{
-  font-size: 20px;
+  font-size: 25px;
   border-radius: 5px;
+}
+li label .formkit-label{
+  padding-left: 10px;
+}
+.formkit-options{
+  margin-left: -20px;
 }

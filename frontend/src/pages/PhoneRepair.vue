@@ -1,7 +1,7 @@
 <template>
     <BaseLayout>
         <div class="row">
-            <div class="col-12 bg-light bg-opacity-50 p-3 m-3 repairform">
+            <div class="col-7 col-md-9 col-sm-12 bg-light bg-opacity-50 p-3 m-4 repairform">
                 <FormKit type="form" :actions="false" @submit = "sendRepair">
                     <div class="m-2">
                     <FormKit
