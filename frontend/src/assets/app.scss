@@ -207,7 +207,9 @@ p>a{
 footer {
   background-color: black;
   color: white !important;
-  width: auto;
+  width: 101%;
+  position: fixed;
+  bottom: 0;
 }
 footer a{
   color: rgba(255, 255, 255, 0.658) !important;
@@ -249,4 +251,16 @@ footer a{
 button a{
   text-decoration: none;
   color: blue;
+}
+.errormsg{
+  list-style-type: none;
+  color: $color-red;
+}
+li.formkit-option{
+  list-style-type: none;
+  padding-left: 0px;
+}
+.repairform{
+  font-size: 20px;
+  border-radius: 5px;
 }
