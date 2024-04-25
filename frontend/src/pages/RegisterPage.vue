@@ -11,24 +11,93 @@
                     <div class="registerlogosmall d-flex">
                         <img src="../assets/images/Logo.png" alt="Logo" height="65px" width="45px"><RouterLink class="logo" :to="{name: 'home'}"><h2 class="smalllogotext">Sigma</h2></RouterLink>
                     </div>
-                    <form>
+                    <FormKit type="form" :actions="false" @submit = "sendLogin" submit-label="Login">
                         <h2>Hello there!</h2>
                         <p>Sign up to become a member.</p>
-                        <div class="mb-3">
-                            <input type="text" class="form-input" id="name" placeholder="Full name">
-                        </div>
-                        <div class="mb-3">
-                            <input type="email" class="form-input" id="email" placeholder="Email Address">
-                        </div>
-                        <div class="mb-3">
-                            <input type="password" class="form-input" id="password" placeholder="Password">
-                        </div>
-                        <div class="mb-3">
-                            <input type="password" class="form-input" id="confirmpassword" placeholder="Confirm password">
-                        </div>
-                        <button type="submit" class="login-btn-white">Submit</button>
+                        <FormKit
+                            type="text"
+                            placeholder="Full Name"
+                            validation="required"
+                            :validation-messages="{
+                                required: 'Enter your full name.'
+                            }"
+                            :classes="{
+                                input:{
+                                    'form-input':true
+                                },
+                                message:{
+                                    'errormsg':true
+                                },
+                            }"
+                        /><div class="pt-3 ">
+                        <FormKit
+                            name="email"
+                            placeholder="Email address"
+                            validation="required|email"
+                            :validation-messages="{
+                                email: 'Not a valid email address.'
+                            }"
+                            :classes="{
+                                input:{
+                                    'form-input':true
+                                },
+                                message:{
+                                    'errormsg':true
+                                },
+                            }"
+                        /></div>
+                        <div class="pt-3 ">
+                        <FormKit
+                            type="password"
+                            name="password"
+                            placeholder="Password"
+                            validation="required|min:10"
+                            :validation-messages="{
+                                min: 'Password must be atleast 10 characters.'
+                            }"
+                            :classes="{
+                                input:{
+                                    'form-input':true
+                                },
+                                message:{
+                                    'errormsg':true
+                                },
+                            }"
+                        /></div>
+                        <div class="pt-3">
+                        <FormKit
+                            type="password"
+                            name="password_confirm"
+                            placeholder="Confirm Password"
+                            validation="required|confirm"
+                            :validation-messages="{
+                                required: 'Password confirmation is required.',
+                                confirm: 'Must match with Password.'
+                            }"
+                            :classes="{
+                                input:{
+                                    'form-input':true
+                                },
+                                message:{
+                                    'errormsg':true
+                                },
+                            }"
+                        /></div>
+                        <FormKit
+                            type="submit"
+                            :classes="{
+                                message:{
+                                    'errormsg':true
+                                },
+                                input:{
+                                    'login-btn-white':true
+                                }
+                            }"
+                        >
+                        Register
+                        </FormKit>
                         <span><p>Already a member? <RouterLink :to="{name: 'login'}">Login</RouterLink></p></span>
-                    </form>
+                    </FormKit>
                 </div> 
             </div>
         </div>

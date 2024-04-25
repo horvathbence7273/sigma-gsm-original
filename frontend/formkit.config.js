@@ -5,7 +5,7 @@ import {generateClasses} from "@formkit/themes";
 export default defaultConfig({
     config: {
         classes: generateClasses({
-            /*global: {
+            global: {
                 input: 'form-control'
 
             },
@@ -16,7 +16,7 @@ export default defaultConfig({
                 input:
                     'btn btn-info mt-3'
 
-            }*/
+            }
         })
     }
 })

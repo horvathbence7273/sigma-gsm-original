@@ -11,18 +11,59 @@
                     <div class="loginlogosmall d-flex">
                         <img src="../assets/images/Logo_fekete.png" alt="Logo" height="65px" width="45px"><RouterLink class="logo" :to="{name: 'home'}"><h2 class="smalllogotext">Sigma</h2></RouterLink>
                     </div>
-                    <form>
+                    <FormKit type="form" :actions="false" @submit = "sendLogin" submit-label="Login">
                         <h2>Hello there!</h2>
-                        <p>We're glad to see you back.</p>
-                        <div class="mb-3">
-                            <input type="email" class="form-input" id="email" placeholder="Email Address">
-                        </div>
-                        <div class="mb-3">
-                            <input type="password" class="form-input" id="password" placeholder="Password">
-                        </div>
-                        <button type="submit" class="login-btn-black">Submit</button>
+                    <p>We're glad to see you back.</p>
+                        <FormKit
+                            name="email"
+                            placeholder="Email address"
+                            validation="required|email"
+                            :validation-messages="{
+                                email: 'Not a valid email address.'
+                            }"
+                            :classes="{
+                                input:{
+                                    'form-input':true
+                                },
+                                message:{
+                                    'errormsg':true
+                                },
+                            }"
+                        />
+                        <div class="pt-3 ">
+                        <FormKit
+                            type="password"
+                            name="password"
+                            placeholder="Password"
+                            validation="required|min:10"
+                            :validation-messages="{
+                                min: 'Password must be atleast 10 characters.',
+                                required: 'Password is required.'
+                            }"
+                            :classes="{
+                                input:{
+                                    'form-input':true
+                                },
+                                message:{
+                                    'errormsg':true
+                                },
+                            }"
+                        /></div>
+                        <FormKit
+                            type="submit"
+                            :classes="{
+                                message:{
+                                    'errormsg':true
+                                },
+                                input:{
+                                    'login-btn-black':true
+                                }
+                            }"
+                        >
+                        Login
+                        </FormKit>
                         <span><p>Not a member yet? <RouterLink :to="{name: 'register'}">Register</RouterLink></p></span>
-                    </form>
+                    </FormKit>
                 </div> 
             </div>
         </div>
@@ -30,9 +71,18 @@
 </template>
 <script>
 import { RouterLink } from 'vue-router';
+import {http} from "@utils/http"
 export default {
     components:{
         RouterLink
+    },
+    /*    placeholderként van ide rakva
+    methods: {
+        async sendRepair(data){
+            const response = await http.post("repairs",data)
+            this.$router.push({name: 'home'});
+        }
     }
+    */
 }
 </script>
