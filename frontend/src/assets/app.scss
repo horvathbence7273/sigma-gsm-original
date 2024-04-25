@@ -11,7 +11,7 @@ $color-blue: rgb(65, 65, 247);
 $color-xiaomi: #FF6700;
 $color-apple: #555555;
 $color-samsung: #1428A0;
-
+$color-android: #3DDC84;
 
 #app {
   height: 100vh;
@@ -250,9 +250,6 @@ button a{
 .border1{
   border-left: 1px solid black;
 }
-h3 span{
-  background-color: $color-blue;
-}
 .mx-5 .container{
   border-radius: 7px;
   border: 1px solid #ccc;
@@ -281,6 +278,9 @@ li label .formkit-label{
 i{
   font-size: 2rem;
 }
+h3 i, button i{
+  font-size: 1.5rem;
+}
 .my-4 h1, a{
   color: black;
 }
@@ -292,6 +292,9 @@ i{
 }
 .Samsung{
   background-color: $color-samsung;
+}
+.Android{
+  background-color: $color-android;
 }
 @media screen and (max-width: 767px) {
   .registerlogobig {
