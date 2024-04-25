@@ -33,7 +33,31 @@ RUN docker-php-ext-install  pdo \
                             exif \
                             pcntl \
                             gd
+
+
+
+
+COPY ../composer.json /www/composer.json
+COPY ../composer.lock /www/composer.lock
+RUN chown -R phpdocker:phpdocker /www
+
 USER phpdocker
 
+
+# RUN composer require -vvv --prefer-install=source --prefer-lowest -w --no-install \
+#     guzzlehttp/guzzle:7.8.0 \
+#     laravel/framework:10.29 \
+#     laravel/sanctum:3.3.1 \
+#     laravel/tinker:2.8.2 \
+#     fakerphp/faker:1.23.0 \
+#     laravel/pint:1.13.4 \
+#     laravel/sail:1.26.0 \
+#     mockery/mockery:1.6.6 \
+#     nunomaduro/collision:7.10.0 \
+#     phpunit/phpunit:10.4.1 \
+#     spatie/laravel-ignition:2.3.1 
+
+RUN composer install --no-autoloader --no-scripts -vvv
+    
 
 CMD ["php-fpm"]

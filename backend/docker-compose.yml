@@ -2,13 +2,10 @@ version: '3'
 
 networks:
   backend:
-
 volumes:
   mysql:
 
 services:
-
-
   web:
     image: nginx:1.25-alpine3.17
     ports:
@@ -22,19 +19,18 @@ services:
       - app
     networks:
       - backend
-
-
+      - frontend
   app:
-    image: rcsnjszg/backend2023
-    build:
-      context: ./docker/php
-      dockerfile: Dockerfile
+    image: idomi27/laravel
+    build: 
+      context: .
+      dockerfile: docker/php/Dockerfile
     volumes:
       - ./:/www:rw
+#      - /www/vendor
+      - ../.env:/www/.env
     networks:
       - backend
-
-
   db:
     image: mysql:8.0.30
     command: --default-authentication-plugin=mysql_native_password
@@ -48,8 +44,6 @@ services:
       - "mysql:/var/lib/mysql:rw"
     networks:
       - backend
-
-
   phpmyadmin:
     image: phpmyadmin:5.1-apache
     depends_on:
@@ -60,7 +54,17 @@ services:
       - PMA_PORT=${DB_PORT}
       - PMA_USER=${DB_USERNAME}
       - PMA_PASSWORD=${DB_PASSWORD}
+      - PMA_ABSOLUTE_URI=${PMA_ABSOLUTE_URI}
     ports:
       - "${PMA_PORT}:80"
     networks:
       - backend
+      - frontend
+  swagger:
+    image: swaggerapi/swagger-ui
+    environment:
+        - SWAGGER_JSON=/docs/openapi.yaml
+    ports:
+        - ${SWAGGER_PORT:-8883}:8080
+    volumes:
+        - ./storage/app/swagger/openapi.yaml:/docs/openapi.yaml

@@ -2,38 +2,24 @@
 
 ## Elindítás
 
-### Backend
+A weboldal és az adatbázis elindításához ezeket a parancsokat kell kiadni:
 
-***Ha egyszer már elindítottad a megadott módon, akkor csak egy parancsot kell beírni.***
 ```bash
-    docker compose up -d
+    chmod +x start.sh
+    ./start.sh
 ```
 
-
-A projekten belül a 'backend/' mappában sorban ezeket a parancsokat szükséges kiadni, hogy megfelelően elindulhasson az adatbázis.
-
+Megeshet hogy az adatbázisba migrálni kell az adatokat, ehhez ezeket a parancsokat kell kiadni:
 
 ```bash
-    cp .env.example .env
-
-    docker compose build
-
-    docker compose up -d
-
-    docker compose exec app composer install
-
-    docker compose exec app php artisan key:generate
+    docker compose exec app fish
+    php artisan migrate --seed
 ```
 
-### Frontend
+## Leállítás
 
-A projekten belül a 'frontend/' mappában sorban ezeket a parancsokat kell kiadni, hogy megfelelően elindulhasson a weboldal.
+A weboldal és adatbázis leállításához ezeket a parancsokat kell kiadni:
 
-1. (Csak az első indításnál szükséges.)
 ```bash
-    npm install
-```
-2.
-```bash
-npm run dev
+    docker compose down -v
 ```
