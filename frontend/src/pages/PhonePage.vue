@@ -1,7 +1,7 @@
 <template>
     <BaseLayout>
         <div class="mx-5 my-4 px-5">
-            <h1>{{ phone.name }}</h1>
+            <h1><RouterLink :to="{name: 'shop'}"><i class="bi bi-arrow-left "></i></RouterLink> {{ phone.name }}</h1>
             <div class="container bg-white px-5 py-5">
                 <div class="row">
                     <div class="col-lg-4 col-md-12 col-sm-12">
@@ -14,9 +14,10 @@
                         </div>
                         <div class="col-lg-6 col-md-6 col-sm-12 border1">
                             <h5><span>Brand:</span></h5>
-                            <h3><span class="badge mb-2">{{ phone.manufacturer }}</span></h3>
+                            <h3><span :class="phone.manufacturer" class="badge mb-2">{{ phone.manufacturer }}</span></h3>
                             <h5><span>Operating system:</span></h5>
-                            <h3><span class="badge mb-4">{{ phone.operatingSystem }}</span></h3>
+                            <h3><span v-if="phone.operatingSystem === 'Android' " class="badge mb-4">{{ phone.operatingSystem }} <i class="bi bi-android2"></i></span></h3>
+                            <h3><span v-if="phone.operatingSystem === 'iOS' " class="badge mb-4">{{ phone.operatingSystem }} <i class="bi bi-apple"></i></span></h3>
                             <button class="detail-btn">Add to cart</button>
                         </div>
                     </div>
