@@ -1,8 +1,8 @@
 <template>
     <BaseLayout>
-        <div class="d-flex flex-row-reverse">
-            <div class="">
-                <div class="input-group m-2 pe-4" style="width: 300px;">
+            <div class="row d-flex flex-row-reverse">
+                <div class="col-md-10 d-flex flex-row-reverse mt-4 mx-4">
+                    <div class="input-group" style="width: 300px;">
                 <label class="input-group-text" for="inputGroupSelect01">Filtering</label>
                 <select class="form-select" id="inputGroupSelect01">
                     <option selected>Default</option>
@@ -14,10 +14,16 @@
                     <option value="6">Oldest</option>
                 </select>
                 </div>
+                </div>
             </div>
-        </div>
+            <div class="row d-flex flex-row-reverse mt-3 mx-3">
+                <div class="col-md-3 col-lg-2 col-sm-6 col-xs-6">
+                    <input id="range1" type="range" max="1500" min="0" v-model="priceFilter" />
+                    <p>Max Price: ${{ priceFilter }}</p>
+                </div>
+            </div>
         <div class="row">
-            <div v-for="phone in phones" :key="phone.id" class="col-lg-4 col-md-4 col-sm-12">
+            <div v-for="phone in filteredPhones" :key="phone.id" class="col-lg-4 col-md-4 col-sm-12">
                 <BaseCard :phone="phone" />
             </div>
         </div>
@@ -30,8 +36,16 @@ import { usePhoneStore } from '@stores/PhoneStore.js'
 import { mapState } from "pinia"
 
 export default {
+    data(){
+        return{
+            priceFilter: 1500
+        }
+    },
     computed:{
-        ...mapState(usePhoneStore, ["phones"])
+        ...mapState(usePhoneStore, ["phones"]),
+        filteredPhones() {
+            return this.phones.filter(phone => phone.price <= this.priceFilter);
+        }
     },
     components:{
         BaseLayout,
