@@ -80,7 +80,7 @@ export default {
     methods:{
     async login(credentials){
       await useUser().login(credentials)
-      this.$router.push({name: 'cars'})
+      this.$router.push({name: 'home'})
     }
   }
 }
