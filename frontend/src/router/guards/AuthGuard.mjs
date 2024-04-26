@@ -1,4 +1,4 @@
-import { useUser } from "../../stores/UserStore"
+import { useUser } from "@stores/UserStore.js"
 
 export function AuthGuard(to, from, next){
     if(to.meta.requiresAuth){

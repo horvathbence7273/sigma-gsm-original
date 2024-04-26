@@ -72,7 +72,7 @@
 </template>
 <script>
 import { RouterLink } from 'vue-router';
-import { useUser } from "../stores/UserStore";
+import { useUser } from "@stores/UserStore.js";
 export default {
     components:{
         RouterLink

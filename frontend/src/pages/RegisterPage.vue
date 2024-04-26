@@ -11,7 +11,7 @@
                     <div class="registerlogosmall d-flex">
                         <img src="../assets/images/Logo.png" alt="Logo" height="65px" width="45px"><RouterLink class="logo" :to="{name: 'home'}"><h2 class="smalllogotext">Sigma</h2></RouterLink>
                     </div>
-                    <FormKit type="form" :actions="false" @submit = "register" submit-label="Login">
+                    <FormKit type="form" :actions="false" @submit = "register" submit-label="Register">
                         <h2>Hello there!</h2>
                         <p>Sign up to become a member.</p>
                         <FormKit
@@ -107,7 +107,7 @@
 </template>
 <script>
 import { RouterLink } from 'vue-router';
-import { useUser } from "../stores/UserStore";
+import { useUser } from "@stores/UserStore.js";
 export default {
     components:{
         RouterLink
