@@ -14,10 +14,10 @@
                         </div>
                         <div class="col-lg-6 col-md-6 col-sm-12 border1">
                             <h5><span>Brand:</span></h5>
-                            <h3><span :class="phone.manufacturer" class="badge mb-2">{{ phone.manufacturer }}</span></h3>
+                            <h3><span :class="phone.manufacturer" class="badge mb-2">{{ phone?.manufacturer?.name }}</span></h3>
                             <h5><span>Operating system:</span></h5>
                             <h3><span v-if="phone.operatingSystem === 'Android' " :class="phone.manufacturer" class="Android badge mb-4">{{ phone.operatingSystem }} <i class="bi bi-android2"></i></span></h3>
-                            <h3><span v-if="phone.operatingSystem === 'iOS' " :class="phone.manufacturer" class="badge mb-4">{{ phone.operatingSystem }} <i class="bi bi-apple"></i></span></h3>
+                            <h3><span v-if="phone.operatingSystem === 'iOS' " :class="phone.manufacturer" class="Apple badge mb-4">{{ phone.operatingSystem }} <i class="bi bi-apple"></i></span></h3>
                             <button class="detail-btn"><i class="bi bi-cart"></i> Add to cart</button>
                         </div>
                     </div>

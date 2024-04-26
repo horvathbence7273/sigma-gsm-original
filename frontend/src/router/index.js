@@ -55,7 +55,7 @@ export const router = createRouter({
       name: 'phone',
       component: () => import('@pages/PhonePage.vue'),
       meta: {
-        requiresAuth: true,
+        requiresAuth: false,
         title: 'Shop'
       }
     }
