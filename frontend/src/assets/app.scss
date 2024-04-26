@@ -37,6 +37,16 @@ nav{
 nav a{
   color: white !important;
 }
+.btn-info{
+  background-color: white;
+  color: $color-blue;
+  border: 2px solid $color-blue;
+}
+.btn-info:hover{
+  background-color: $color-blue;
+  color: white;
+  border: 2px solid $color-blue;
+}
 li a{
   margin-right: 20px;
   margin-left: 20px;

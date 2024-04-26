@@ -1,8 +1,13 @@
 <template>
     <BaseLayout>
-            <div class="row d-flex flex-row-reverse">
-                <div class="col-md-10 d-flex flex-row-reverse mt-4 mx-4">
-                    <div class="input-group" style="width: 300px;">
+        <div class="row mt-3 mx-3">
+            <div class="col-md-3">
+                    <input id="range1" type="range" max="1500" min="0"  v-model="priceFilter"/>
+                    <p>Max Price: ${{ priceFilter }}</p>
+            </div>
+            <div class="col-md-6"></div>
+            <div class="col-md-3">
+                    <div class="input-group" >
                 <label class="input-group-text" for="inputGroupSelect01">Filtering</label>
                 <select class="form-select" id="inputGroupSelect01">
                     <option selected>Default</option>
@@ -14,14 +19,8 @@
                     <option value="6">Oldest</option>
                 </select>
                 </div>
-                </div>
             </div>
-            <div class="row d-flex flex-row-reverse mt-3 mx-3">
-                <div class="col-md-3 col-lg-2 col-sm-6 col-xs-6">
-                    <input id="range1" type="range" max="1500" min="0" v-model="priceFilter" />
-                    <p>Max Price: ${{ priceFilter }}</p>
-                </div>
-            </div>
+        </div>
         <div class="row">
             <div v-for="phone in filteredPhones" :key="phone.id" class="col-lg-4 col-md-4 col-sm-12">
                 <BaseCard :phone="phone" />
