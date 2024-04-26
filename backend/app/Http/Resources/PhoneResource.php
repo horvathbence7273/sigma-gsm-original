@@ -17,12 +17,12 @@ class PhoneResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'manufacturer' => $this->manufacturer,
             'operatingSystem' => $this->operatingSystem,
             'batteryCapacity' => $this->batteryCapacity,
             'RAM' => $this->RAM,
             'colorOptions' => $this->colorOptions,
-            'price' => $this->price
+            'price' => $this->price,
+            "manufacturer" => new ManufacturerResource($this->manufacturer)
         ];
     }
 }

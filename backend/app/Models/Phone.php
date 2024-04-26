@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Phone extends Model
 {
@@ -12,17 +13,14 @@ class Phone extends Model
     protected $fillable = [
         "id",
         "name",
-        "manufacturer",
         "operatingSystem",
         "batteryCapacity",
         "RAM",
         "colorOptions",
-        "price"
+        "price",
+        "manufacturer"
     ];
-    //will need connection to a new table
-    //example:
-    //
-    //function  manufacturer() : BelongsTo {
-    //    return $this->belongsTo(Manufacturer::class);
-    //}
+    function  manufacturer() : BelongsTo {
+        return $this->belongsTo(Manufacturer::class);
+    }
 }

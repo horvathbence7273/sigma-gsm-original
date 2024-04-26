@@ -11,11 +11,12 @@
                     <div class="loginlogosmall d-flex">
                         <img src="../assets/images/Logo_fekete.png" alt="Logo" height="65px" width="45px"><RouterLink class="logo" :to="{name: 'home'}"><h2 class="smalllogotext">Sigma</h2></RouterLink>
                     </div>
-                    <FormKit type="form" :actions="false" @submit = "loginUser" submit-label="Login">
+                    <FormKit type="form" :actions="false" @submit = "login" submit-label="Login">
                         <h2>Hello there!</h2>
                     <p>We're glad to see you back.</p>
                         <FormKit
                             name="email"
+                            type="email"
                             placeholder="Email address"
                             validation="required|email"
                             :validation-messages="{
@@ -71,18 +72,16 @@
 </template>
 <script>
 import { RouterLink } from 'vue-router';
-import {http} from "@utils/http"
+import { useUser } from "../stores/UserStore";
 export default {
     components:{
         RouterLink
     },
-    /*    placeholderként van ide rakva
-    methods: {
-        async sendRepair(data){
-            const response = await http.post("repairs",data)
-            this.$router.push({name: 'home'});
-        }
+    methods:{
+    async login(credentials){
+      await useUser().login(credentials)
+      this.$router.push({name: 'cars'})
     }
-    */
+  }
 }
 </script>

@@ -11,16 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('phones', function (Blueprint $table) {
+        Schema::create('manufacturers', function (Blueprint $table) {
             $table->id();
-            $table->string("name",255);
-            $table->string("manufacturer",50);
-            $table->string("operatingSystem",20);
-            $table->integer("batteryCapacity");
-            $table->integer("RAM");
-            $table->string("colorOptions");
-            $table->integer("price");
+            $table->string("name", 50);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
@@ -29,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('phones');
+        Schema::dropIfExists('manufacturers');
     }
 };

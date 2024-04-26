@@ -71,10 +71,10 @@
                             type="password"
                             name="password_confirmation"
                             placeholder="Confirm Password"
-                            validation="required|confirm"
+                            validation="required|confirmation"
                             :validation-messages="{
                                 required: 'Password confirmation is required.',
-                                confirm: 'Must match with Password.'
+                                confirmation: 'Must match with Password.'
                             }"
                             :classes="{
                                 input:{
