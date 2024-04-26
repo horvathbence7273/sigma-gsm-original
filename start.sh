@@ -17,3 +17,7 @@ if [ -f "backend/vendor" ]; then
 else 
     docker compose exec app composer install
 fi
+
+docker compose exec app php artisan key:generate
+
+docker compose exec app fish

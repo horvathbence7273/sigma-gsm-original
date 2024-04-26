@@ -11,11 +11,12 @@
                     <div class="registerlogosmall d-flex">
                         <img src="../assets/images/Logo.png" alt="Logo" height="65px" width="45px"><RouterLink class="logo" :to="{name: 'home'}"><h2 class="smalllogotext">Sigma</h2></RouterLink>
                     </div>
-                    <FormKit type="form" :actions="false" @submit = "sendLogin" submit-label="Login">
+                    <FormKit type="form" :actions="false" @submit = "register" submit-label="Login">
                         <h2>Hello there!</h2>
                         <p>Sign up to become a member.</p>
                         <FormKit
                             type="text"
+                            name="name"
                             placeholder="Full Name"
                             validation="required"
                             :validation-messages="{
@@ -31,6 +32,7 @@
                             }"
                         /><div class="pt-3 ">
                         <FormKit
+                            type="email"
                             name="email"
                             placeholder="Email address"
                             validation="required|email"
@@ -51,9 +53,9 @@
                             type="password"
                             name="password"
                             placeholder="Password"
-                            validation="required|min:10"
+                            validation="required|length:10"
                             :validation-messages="{
-                                min: 'Password must be atleast 10 characters.'
+                                length: 'Password must be atleast 10 characters.'
                             }"
                             :classes="{
                                 input:{
@@ -67,7 +69,7 @@
                         <div class="pt-3">
                         <FormKit
                             type="password"
-                            name="password_confirm"
+                            name="password_confirmation"
                             placeholder="Confirm Password"
                             validation="required|confirm"
                             :validation-messages="{
@@ -105,9 +107,16 @@
 </template>
 <script>
 import { RouterLink } from 'vue-router';
+import { useUser } from "../stores/UserStore";
 export default {
     components:{
         RouterLink
+    },
+    methods:{
+    async register(credentials){
+      await useUser().register(credentials)
+      this.$router.push({name: 'login'})
     }
+  }
 }
 </script>

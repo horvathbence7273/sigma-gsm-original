@@ -24,7 +24,7 @@ class RegistrationRequest extends FormRequest
         return [
             "name" => ["required", "max:255","unique:users,name"],
             "email" => ["required", "max:255","unique:users,email","email"],
-            "password" => ["required", "max:255","min:6"]
+            "password" => ["required", "max:255","min:10"]
         ];
     }
 }

@@ -11,7 +11,7 @@
                     <div class="loginlogosmall d-flex">
                         <img src="../assets/images/Logo_fekete.png" alt="Logo" height="65px" width="45px"><RouterLink class="logo" :to="{name: 'home'}"><h2 class="smalllogotext">Sigma</h2></RouterLink>
                     </div>
-                    <FormKit type="form" :actions="false" @submit = "sendLogin" submit-label="Login">
+                    <FormKit type="form" :actions="false" @submit = "loginUser" submit-label="Login">
                         <h2>Hello there!</h2>
                     <p>We're glad to see you back.</p>
                         <FormKit
@@ -35,9 +35,9 @@
                             type="password"
                             name="password"
                             placeholder="Password"
-                            validation="required|min:10"
+                            validation="required|length:10"
                             :validation-messages="{
-                                min: 'Password must be atleast 10 characters.',
+                                length: 'Password must be atleast 10 characters.',
                                 required: 'Password is required.'
                             }"
                             :classes="{
