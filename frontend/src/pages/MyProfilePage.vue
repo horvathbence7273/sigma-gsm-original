@@ -1,22 +1,22 @@
 <template>
     <BaseLayout>
-        <div class="container-fluid bg-white mt-5 px-5 rounded">
+        <div class="container-fluid bg-grey mt-5 px-5 rounded">
             <div class="row px-3 py-2">
-                <h1 class="text-center border-bottom border-black border-3 py-3">My profile at Sigma</h1>
+                <h1 class="text-center border-bottom border-black border-3 py-3">My Sigma Profile</h1>
             </div>
-            <div class="row">
+            <div class="row pb-5">
                 <div class="col-md-6 col-sm-12 py-2">
                     <h2 class="pb-3">Personal details</h2>
                     <div class="row">
                         <h4>Full name:</h4>
                         <div class="input-group flex-nowrap">
-                            <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="addon-wrapping">
+                            <input type="text" class="form-control" placeholder="A nevem" aria-label="Username" aria-describedby="addon-wrapping" disabled>
                         </div>
                     </div>
                     <div class="row py-4">
                         <h4>Email address:</h4>
                         <div class="input-group flex-nowrap">
-                            <input type="text" class="form-control" placeholder="Email" aria-label="Email" aria-describedby="addon-wrapping">
+                            <input type="text" class="form-control" placeholder="Az Emailem" aria-label="Email" aria-describedby="addon-wrapping" disabled>
                         </div>
                     </div>
                 </div>
@@ -24,15 +24,24 @@
                     <h2 class="pb-3">Active repairs</h2>
                     <div class="row">
                         <h4>List of active services</h4>
-                        <div class="input-group flex-nowrap">
-                            <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="addon-wrapping">
+                        <div class="px-3">
+                            <select class="form-select">
+                            <option selected value="Default">Default</option>
+                            <option value="Price ascending">Price ascending</option>
+                            <option value="Price descending">Price descending</option>
+                            <option value="Name ascending">Name ascending</option>
+                            <option value="Name descending">Name descending</option>
+                        </select>
                         </div>
                     </div>
                     <div class="row py-4">
                         <h4>Est. time:</h4>
                         <div class="input-group flex-nowrap">
-                            <input type="text" class="form-control" placeholder="60 minutes" aria-label="Email" aria-describedby="addon-wrapping">
+                            <input type="text" class="form-control" placeholder="60 minutes" aria-label="Email" aria-describedby="addon-wrapping" disabled>
                         </div>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button class="btn btn-exit" type="button">Exit <i class="bi bi-box-arrow-right"></i></button>
                     </div>
                 </div>
             </div>           
