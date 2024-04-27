@@ -4,7 +4,7 @@ import {http} from '@utils/http'
 export const useUser = defineStore('user', {
     state(){
         return {
-            token: null
+            token: null,
         }
     },
     actions:{

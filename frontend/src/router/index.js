@@ -19,7 +19,7 @@ export const router = createRouter({
       name: 'repair',
       component: () => import('@pages/PhoneRepair.vue'),
       meta: {
-        requiresAuth: true,
+        requiresAuth: false,
         title: 'Repair'
       }
     },

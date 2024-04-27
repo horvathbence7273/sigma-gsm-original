@@ -85,6 +85,7 @@ form h2{
   border: 1px solid black;
   overflow: hidden;
   transition: color 0.4s ease-in-out;
+  color: black;
 }
 .login-btn-white{
   border-radius: map-get($input-style, border-radius);
@@ -376,6 +377,9 @@ h3 i, button i{
     margin-top: calc(-1* var(--bs-gutter-y));
     margin-right: calc(-5.5* var(--bs-gutter-x));
     margin-left: calc(-5.5* var(--bs-gutter-x));
+}
+.full-width{
+  width: 100%;
 }
 @media screen and (max-width: 767px) {
   .registerlogobig {
