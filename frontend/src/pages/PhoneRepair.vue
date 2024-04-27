@@ -1,8 +1,8 @@
 <template>
     <BaseLayout>
         <div class="container">
-            <div class="row align-items-center justify-content-center">
-                <div class="col-7 col-md-9 col-sm-12 bg-light bg-opacity-50 p-3 m-4 repairform">
+            <div class="row justify-content-center repairbase">
+                <div class="col-7 col-md-9 col-sm-12 bg-light bg-opacity-50 p-1 m-4 repairform">
                     <FormKit type="form" :actions="false" @submit = "sendRepair">
                         <div class="m-2">
                         <FormKit

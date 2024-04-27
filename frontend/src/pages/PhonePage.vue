@@ -1,6 +1,6 @@
 <template>
     <BaseLayout>
-        <div class="mx-5 my-4 px-5">
+        <div class="my-4 px-5 product">
             <h1><RouterLink :to="{name: 'shop'}"><i class="bi bi-arrow-left "></i></RouterLink> {{ phone.name }}</h1>
             <div class="container bg-white px-5 py-5">
                 <div class="row">
@@ -18,7 +18,9 @@
                             <h5><span>Operating system:</span></h5>
                             <h3><span v-if="phone.operatingSystem === 'Android' " :class="phone.manufacturer" class="Android badge mb-4">{{ phone.operatingSystem }} <i class="bi bi-android2"></i></span></h3>
                             <h3><span v-if="phone.operatingSystem === 'iOS' " :class="phone.manufacturer" class="Apple badge mb-4">{{ phone.operatingSystem }} <i class="bi bi-apple"></i></span></h3>
-                            <button class="detail-btn"><i class="bi bi-cart"></i> Add to cart</button>
+                            <div class="pb-3">
+                                <button class="detail-btn"><i class="bi bi-cart"></i> Add to cart</button>
+                            </div>
                         </div>
                     </div>
                     <div class="row">
