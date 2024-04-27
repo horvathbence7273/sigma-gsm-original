@@ -58,6 +58,15 @@ export const router = createRouter({
         requiresAuth: false,
         title: 'Shop'
       }
+    },
+    {
+      path: '/Profile',
+      name: 'profile',
+      component: () => import('@pages/MyProfilePage.vue'),
+      meta: {
+        requiresAuth: false,
+        title: 'Profile'
+      }
     }
   ]
 })
