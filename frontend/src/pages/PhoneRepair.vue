@@ -67,10 +67,6 @@
                                 message:{
                                     'errormsg':true
                                 },
-                                input:{
-                                    'login-btn-black':true,
-                                    'full-width':true
-                                }
                             }"
                         >
                         Send
@@ -95,7 +91,8 @@ export default {
             manufacturers: [],
             brand: 0,
             brandPhones: [],
-            phoneId: 0
+            phoneId: 0,
+            services: []
         }
     },
     components:{
@@ -120,6 +117,11 @@ export default {
             });
 
             this.loading = false;
+        },
+        async getServices(){
+            const store = useServiceStore();
+            await store.getServices();
+            this.services = store.services;
         }
     },
     async mounted() {
