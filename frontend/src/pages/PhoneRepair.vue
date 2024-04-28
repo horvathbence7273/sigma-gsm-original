@@ -47,7 +47,7 @@
                         <FormKit
                             type="checkbox"
                             label="Select services:"
-                            :options="['General Maintenance','Screen Protector (re)application','Charger Port Repair & Replacement','Screen Repair & Replacement','Backplate Repair & Replacement']"
+                            :options="serviceList"
                             validation="required|min:1"
                             :validation-messages="{
                                 required: 'Atleast one service must be chosen.'
@@ -60,7 +60,9 @@
                                     'form-control': false
                                 },
                             }"
+                            v-model="selectedServices"
                         />
+                        <h2>Estimated price: {{estPrice}}€</h2>
                         <FormKit
                             type="submit"
                             :classes="{
@@ -92,17 +94,29 @@ export default {
             brand: 0,
             brandPhones: [],
             phoneId: 0,
-            services: []
+            services: [],
+            serviceList: [],
+            selectedServices: [],
+            estPrice: 0
         }
     },
     components:{
         BaseLayout
     },
     methods: {
-        async sendForm(data){
-            const serviceStore = useServiceStore();
-            await serviceStore.createService(data)
-            this.$router.push({name: 'profile'})
+        async sendForm(){
+            if (this.selectedServices.length > 0) {
+                const serviceStore = useServiceStore();
+                this.selectedServices.forEach(async serviceId => {
+                    const send = await serviceStore.sendUserService({
+                        user_id: 1, //TODO: Get user's actual id
+                        phone_id: parseInt(this.phoneId),
+                        service_id: serviceId,
+                    });
+
+                    console.log(send);
+                });
+            }
         },
         async updateManufacturers(){
             const uids = new Set();
@@ -116,12 +130,21 @@ export default {
                 }
             });
 
-            this.loading = false;
         },
         async getServices(){
             const store = useServiceStore();
             await store.getServices();
             this.services = store.services;
+
+            this.serviceList = this.services.map(service => {
+                return {
+                    label: `${service.name} - ${service.price}€`,
+                    value: service.id,
+                    help: `${service.description} - ${service.estimated_time} mins.`
+                }
+            });
+
+            this.loading = false;
         }
     },
     async mounted() {
@@ -130,6 +153,7 @@ export default {
         this.phones = store.phones;
 
         this.updateManufacturers();
+        this.getServices();
     },
     watch: {
         brand: function(val){
@@ -139,6 +163,10 @@ export default {
                     value: `${phone.id}`
                 }
             });
+        },
+        selectedServices: function(val){
+            const prices = this.services.filter(service => val.includes(service.id)).map(service => service.price);
+            this.estPrice = prices.map(price => parseFloat(price)).reduce((a, b) => a + b, 0).toFixed(2);
         }
     }
 }
