@@ -15,8 +15,21 @@ export const useUser = defineStore('user', {
         async register(credentials){
             await http.post('register', credentials)
         },
-        logout(){
+        async logout(){
+            const authData = this.getAuthData()
+            await http.post('logout', null, authData)
             this.token = null
+        },
+        getAuthData() {
+            if (this.isLoggedIn) {
+                return {
+                    headers: {
+                        'Authorization': `Bearer ${this.token}`
+                    }
+                }
+            } else {
+                return {}
+            }
         }
     },
     getters:{
