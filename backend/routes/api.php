@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\PhoneController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -37,3 +38,5 @@ Route::get('/services/{id}', [ServiceController::class,"show"])->name("services.
 Route::middleware('auth:sanctum')->post('/services', [ServiceController::class,"store"])->name("services.store");
 Route::middleware('auth:sanctum')->put('/services/{id}', [ServiceController::class,"update"])->name("services.update")->whereNumber("id");
 Route::middleware('auth:sanctum')->delete('/services/{id}', [ServiceController::class,"destroy"])->name("services.destroy")->whereNumber("id");
+
+Route::middleware('auth:sanctum')->get('/users', [UserController::class,"getUser"])->name("users.getUser");
