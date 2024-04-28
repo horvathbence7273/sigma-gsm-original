@@ -81,28 +81,28 @@ form h2{
   border-radius: map-get($input-style, border-radius);
   height: map-get($input-style, height);
   width: map-get($input-style, width);
-  background-color: white;
-  border: 1px solid black;
-  overflow: hidden;
-  transition: color 0.4s ease-in-out;
-  color: black;
-}
-.login-btn-white{
-  border-radius: map-get($input-style, border-radius);
-  height: map-get($input-style, height);
-  width: map-get($input-style, width);
   background-color: black;
   border: 1px solid white;
   overflow: hidden;
   transition: color 0.4s ease-in-out;
   color: white;
 }
-.login-btn-white:hover{
+.login-btn-white{
+  border-radius: map-get($input-style, border-radius);
+  height: map-get($input-style, height);
+  width: map-get($input-style, width);
+  background-color: white;
+  border: 1px solid black;
+  overflow: hidden;
+  transition: color 0.4s ease-in-out;
+  color: black;
+}
+.login-btn-black:hover{
   background-color: white;
   color: black;
   border: black;
 }
-.login-btn-black:hover{
+.login-btn-white:hover{
   background-color: black;
   color: white;
   border: white;
