@@ -85,6 +85,7 @@ form h2{
   border: 1px solid black;
   overflow: hidden;
   transition: color 0.4s ease-in-out;
+  color: black;
 }
 .login-btn-white{
   border-radius: map-get($input-style, border-radius);
@@ -446,6 +447,21 @@ transition:0.5s;
 color:#fff;
 }
 
+.ido {
+  position: relative;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+#phone_time {
+  width: 260px;
+  height: 550px;
+  background-image: url(../assets/images/transparent.webp);
+  background-size: cover;
+}
+
 .footer .row ul{
 width:100%;
 }
@@ -460,6 +476,9 @@ font-size:2em;
 margin:0% 1%;
 }
 
+.full-width{
+  width: 100%;
+}
 @media (max-width:720px){
 .footer{
 text-align:left;

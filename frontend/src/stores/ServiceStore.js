@@ -28,6 +28,12 @@ export const useServiceStore = defineStore('serviceStore', {
             await http.delete(`services/${id}`)
             const idx = this.services.findIndex(x => x.id === id)
             this.services.splice(idx,1)
+        },
+        
+        async sendUserService(serviceData){
+            const response = await http.post("service_user", serviceData);
+            console.log(response);
+            return response;
         }
     }
 })
