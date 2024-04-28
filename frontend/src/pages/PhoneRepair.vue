@@ -4,43 +4,21 @@
             <div v-if="!loading" class="row justify-content-center repairbase">
                 <div class="col-7 col-md-9 col-sm-12 bg-light bg-opacity-50 p-1 m-4 repairform">
                     <FormKit type="form" :actions="false" @submit = "sendForm">
-                        <div class="m-2">
-                        <FormKit
-                            type="select"
-                            name="brand"
-                            label="Brand:"
-                            placeholder="Select a brand"
-                            :options="manufacturers"
-                            validation="required"
-                            :validation-messages="{
-                                required: 'Please choose a brand.'
-                            }"
-                            :classes="{
-                                message:{
-                                    'errormsg':true
-                                },
-                            }"
-                            v-model="brand"
-                        />
-                    </div>
                         <div class="pt-2 m-2">
                         <FormKit
-                            type="select"
+                            type="text"
                             name="model"
-                            label="Model:"
-                            placeholder="Select a model"
-                            :options="brandPhones"
+                            label="Your phone's model:"
+                            placeholder="Like 'Apple Iphone 11 pro max'"
                             validation="required"
                             :validation-messages="{
-                                required: 'Please choose a model.'
+                                required: 'You must not leave this empty!'
                             }"
                             :classes="{
                                 message:{
                                     'errormsg':true
                                 },
                             }"
-                            v-model="phoneId"
-                            
                         />
                         </div>
                         <div class="pt-4 m-2">
@@ -83,17 +61,12 @@
 <script>
 import BaseLayout from '@layouts/BaseLayout.vue'
 import { useServiceStore } from '@stores/ServiceStore'
-import { usePhoneStore } from '@stores/PhoneStore.js'
 
 export default {
     data() {
         return {
             loading: true,
-            phones: [],
             manufacturers: [],
-            brand: 0,
-            brandPhones: [],
-            phoneId: 0,
             services: [],
             serviceList: [],
             selectedServices: [],
@@ -118,19 +91,6 @@ export default {
                 });
             }
         },
-        async updateManufacturers(){
-            const uids = new Set();
-            this.phones.map(phone => phone.manufacturer).forEach(m => {
-                if (!uids.has(m.id)) {
-                    uids.add(m.id);
-                    this.manufacturers.push({
-                        label: m.name,
-                        value: `${m.id}`
-                    });
-                }
-            });
-
-        },
         async getServices(){
             const store = useServiceStore();
             await store.getServices();
@@ -148,22 +108,9 @@ export default {
         }
     },
     async mounted() {
-        const store = usePhoneStore();
-        await store.getPhones();
-        this.phones = store.phones;
-
-        this.updateManufacturers();
         this.getServices();
     },
     watch: {
-        brand: function(val){
-            this.brandPhones = this.phones.filter(phone => phone.manufacturer.id == val).map(phone => {
-                return {
-                    label: phone.name,
-                    value: `${phone.id}`
-                }
-            });
-        },
         selectedServices: function(val){
             const prices = this.services.filter(service => val.includes(service.id)).map(service => service.price);
             this.estPrice = prices.map(price => parseFloat(price)).reduce((a, b) => a + b, 0).toFixed(2);
