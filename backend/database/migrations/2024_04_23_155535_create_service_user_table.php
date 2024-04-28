@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('service_user', function (Blueprint $table) {
             $table->foreignId('user_id')->constrained("users");
             $table->foreignId('service_id')->constrained("services");
+            $table->string('phone_name',60);
             $table->primary(['user_id', 'service_id']);
             $table->timestamps();
         });

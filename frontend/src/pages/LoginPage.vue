@@ -57,7 +57,7 @@
                                     'errormsg':true
                                 },
                                 input:{
-                                    'login-btn-black':true
+                                    'login-btn-white':true
                                 }
                             }"
                         >
