@@ -19,7 +19,7 @@ export const router = createRouter({
       name: 'repair',
       component: () => import('@pages/PhoneRepair.vue'),
       meta: {
-        requiresAuth: false,
+        requiresAuth: true,
         title: 'Repair'
       }
     },
@@ -64,7 +64,7 @@ export const router = createRouter({
       name: 'profile',
       component: () => import('@pages/MyProfilePage.vue'),
       meta: {
-        requiresAuth: false,
+        requiresAuth: true,
         title: 'Profile'
       }
     }

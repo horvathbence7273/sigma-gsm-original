@@ -20,7 +20,8 @@
                         </li>
                     </ul>
                 </div>
-                <RouterLink class="nav-link" :to="{name: 'login'}">Login</RouterLink>
+                    <RouterLink v-if="isLoggedIn == true" class="nav-link" :to="{name: 'profile'}">My profile</RouterLink>
+                    <RouterLink v-if="isLoggedIn == false" class="nav-link" :to="{name: 'login'}">Login</RouterLink>
             </div>
         </div>
     </nav>

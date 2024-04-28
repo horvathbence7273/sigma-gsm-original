@@ -41,7 +41,7 @@
                         </div>
                     </div>
                     <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                        <button class="btn btn-exit" type="button">Exit <i class="bi bi-box-arrow-right"></i></button>
+                        <button class="btn btn-exit" type="button" v-on:click="logout()">Exit <i class="bi bi-box-arrow-right"></i></button>
                     </div>
                 </div>
             </div>           
@@ -50,10 +50,17 @@
 </template>
 <script>
 import BaseLayout from '@layouts/BaseLayout.vue'
+import { useUser } from '@stores/UserStore.js'
 
 export default {
     components:{
         BaseLayout
+    },
+    methods:{
+    async logout(){
+      await useUser().logout()
+      this.$router.push({name: 'home'})
+        }
     }
 }
 </script>
