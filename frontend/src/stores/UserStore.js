@@ -20,6 +20,10 @@ export const useUser = defineStore('user', {
             await http.post('logout', null, authData)
             this.token = null
         },
+        async getUser(){
+            const response = await http.get('/users', this.getAuthData())
+            return response.data.data
+        },
         getAuthData() {
             if (this.isLoggedIn) {
                 return {

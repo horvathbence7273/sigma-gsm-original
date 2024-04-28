@@ -10,13 +10,13 @@
                     <div class="row">
                         <h4>Full name:</h4>
                         <div class="input-group flex-nowrap">
-                            <input type="text" class="form-control" placeholder="A nevem" aria-label="Username" aria-describedby="addon-wrapping" disabled>
+                            <input type="text" class="form-control" :placeholder="user.name" aria-label="Username" aria-describedby="addon-wrapping" disabled>
                         </div>
                     </div>
                     <div class="row py-4">
                         <h4>Email address:</h4>
                         <div class="input-group flex-nowrap">
-                            <input type="text" class="form-control" placeholder="Az Emailem" aria-label="Email" aria-describedby="addon-wrapping" disabled>
+                            <input type="text" class="form-control" :placeholder="user.email" aria-label="Email" aria-describedby="addon-wrapping" disabled>
                         </div>
                     </div>
                 </div>
@@ -56,11 +56,20 @@ export default {
     components:{
         BaseLayout
     },
+    data(){
+        return{
+            loading : true,
+            user: {}
+        }
+    },
     methods:{
     async logout(){
       await useUser().logout()
       this.$router.push({name: 'home'})
         }
+    },
+    async mounted(){
+        this.user = await useUser().getUser()
     }
 }
 </script>
