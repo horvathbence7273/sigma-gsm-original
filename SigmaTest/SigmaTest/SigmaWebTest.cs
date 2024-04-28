@@ -24,67 +24,67 @@ public class SigmaWebTest
     [TestMethod]
     public void FromHomepageToShop()
     {
-        _webDriver.Url = "http://localhost:5173/";
+        _webDriver.Url = "http://localhost:80/";
         Thread.Sleep(300);
         IWebElement navbarshop = _webDriver.FindElement(By.XPath("//a[text()='Shop']"));
         navbarshop.Click();
         Thread.Sleep(300);
-        Assert.IsTrue(_webDriver.Url == "http://localhost:5173/Shop");
+        Assert.IsTrue(_webDriver.Url == "http://localhost/Shop");
 
     }
     
     [TestMethod]
     public void FromHomepageToShopAlternative()
     {
-        _webDriver.Url = "http://localhost:5173/";
+        _webDriver.Url = "http://localhost:80/";
         Thread.Sleep(300);
         IWebElement navbarshop = _webDriver.FindElement(By.XPath("//button[text()='Go to the store']"));
         navbarshop.Click();
         Thread.Sleep(300);
-        Assert.IsTrue(_webDriver.Url == "http://localhost:5173/Shop");
+        Assert.IsTrue(_webDriver.Url == "http://localhost/Shop");
 
     }
     
     [TestMethod]
     public void FromHomepageToRepairTakesToLoginWhenNotLoggedIn()
     {
-        _webDriver.Url = "http://localhost:5173/";
+        _webDriver.Url = "http://localhost:80/";
         Thread.Sleep(300);
         IWebElement navbarshop = _webDriver.FindElement(By.XPath("//a[text()='Repair']"));
         navbarshop.Click();
         Thread.Sleep(300);
-        Assert.IsTrue(_webDriver.Url == "http://localhost:5173/Login");
+        Assert.IsTrue(_webDriver.Url == "http://localhost/Login");
 
     }
     
     [TestMethod]
     public void FromHomepageToRepairTakesToLoginWhenNotLoggedInAlternative()
     {
-        _webDriver.Url = "http://localhost:5173/";
+        _webDriver.Url = "http://localhost:80/";
         Thread.Sleep(300);
         IWebElement navbarshop = _webDriver.FindElement(By.XPath("//button[text()='Fill out the form']"));
         navbarshop.Click();
         Thread.Sleep(300);
-        Assert.IsTrue(_webDriver.Url == "http://localhost:5173/Login");
+        Assert.IsTrue(_webDriver.Url == "http://localhost/Login");
 
     }
     
     [TestMethod]
     public void FromHomepageToLogin()
     {
-        _webDriver.Url = "http://localhost:5173/";
+        _webDriver.Url = "http://localhost:80/";
         Thread.Sleep(300);
         IWebElement navbarshop = _webDriver.FindElement(By.XPath("//a[text()='Login']"));
         navbarshop.Click();
         Thread.Sleep(300);
-        Assert.IsTrue(_webDriver.Url == "http://localhost:5173/Login");
+        Assert.IsTrue(_webDriver.Url == "http://localhost/Login");
 
     }
     
     [TestMethod]
     public void FromHomepageToLoginToHomepage()
     {
-        _webDriver.Url = "http://localhost:5173/";
+        _webDriver.Url = "http://localhost:80/";
         Thread.Sleep(300);
         IWebElement navbarshop = _webDriver.FindElement(By.XPath("//a[text()='Login']"));
         navbarshop.Click();
@@ -93,9 +93,9 @@ public class SigmaWebTest
         sigmalogo.Click();
         Thread.Sleep(300);
         Console.WriteLine(_webDriver.Url);
-        Assert.IsTrue(_webDriver.Url == "http://localhost:5173/");
+        Assert.IsTrue(_webDriver.Url == "http://localhost/");
 
     }
     
-    //TODO: test register and login :*
+    //TODO: register and login tests :*
 }
