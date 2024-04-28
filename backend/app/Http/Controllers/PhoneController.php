@@ -16,7 +16,7 @@ class PhoneController extends Controller
      */
     public function index()
     {
-        $data = Phone::all();
+        $data = Phone::paginate(9)->withPath("phones");
         return PhoneResource::collection($data);
     }
 
