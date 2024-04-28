@@ -24,7 +24,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 Route::post('/login',[AuthController::class, "authenticate"])->name("users.login");
 Route::post('/register',[RegisterController::class, "store"])->name("users.register");
-
+Route::middleware('auth:sanctum')->post('/logout',[AuthController::class, "logout"])->name("users.logout");
 
 Route::get('/phones', [PhoneController::class,"index"])->name("phones.index");
 Route::get('/phones/{id}', [PhoneController::class,"show"])->name("phones.show")->whereNumber("id");
