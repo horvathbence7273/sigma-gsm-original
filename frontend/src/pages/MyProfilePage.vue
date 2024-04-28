@@ -41,7 +41,7 @@
                         </div>
                     </div>
                     <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                        <button class="btn btn-exit" type="button" v-on:click="logout()">Exit <i class="bi bi-box-arrow-right"></i></button>
+                        <button class="btn btn-exit" type="button" v-on:click="logout()">Logout <i class="bi bi-box-arrow-right"></i></button>
                     </div>
                 </div>
             </div>           

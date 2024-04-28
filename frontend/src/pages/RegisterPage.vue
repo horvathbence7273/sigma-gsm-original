@@ -92,7 +92,7 @@
                                     'errormsg':true
                                 },
                                 input:{
-                                    'login-btn-white':true
+                                    'login-btn-black':true
                                 }
                             }"
                         >
