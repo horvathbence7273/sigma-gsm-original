@@ -14,12 +14,12 @@ class ManufacturerSeeder extends Seeder
     public function run(): void
     {
         DB::table("manufacturers")->insert([
-            ['id' => 1, 'name' => 'Apple'],
-            ['id' => 2, 'name' => 'Samsung'],
-            ['id' => 3, 'name' => 'Xiaomi'],
-            ['id' => 4, 'name' => 'Huawei'],
-            ['id' => 5, 'name' => 'LG'],
-            ['id' => 6, 'name' => 'Redmi'],
+            ['name' => 'Apple'],
+            ['name' => 'Samsung'],
+            ['name' => 'Xiaomi'],
+            ['name' => 'Huawei'],
+            ['name' => 'LG'],
+            ['name' => 'Redmi'],
         ]);
     }
 }
