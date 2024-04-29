@@ -20,7 +20,7 @@
                         </li>
                     </ul>
                 </div>
-                    <RouterLink v-if="isLoggedIn == true" class="nav-link" :to="{name: 'profile'}">My profile</RouterLink>
+                    <RouterLink v-if="isLoggedIn == true" class="nav-link" :to="{name: 'profile'}"><span v-if="user.role === 'admin'" class="red">Admin</span></RouterLink>
                     <RouterLink v-if="isLoggedIn == false" class="nav-link" :to="{name: 'login'}">Login</RouterLink>
             </div>
         </div>
@@ -31,6 +31,12 @@
 import { RouterLink } from 'vue-router';
 import { useUser } from '@stores/UserStore.js'
 export default {
+    data(){
+        return{
+            loading : true,
+            user: {}
+        }
+    },
     components:{
         RouterLink
     },
@@ -39,6 +45,9 @@ export default {
             const userStore = useUser();
             return userStore.isLoggedIn;
         }
+    },
+    async mounted(){
+        this.user = await useUser().getUser()
     }
 }
 </script>
