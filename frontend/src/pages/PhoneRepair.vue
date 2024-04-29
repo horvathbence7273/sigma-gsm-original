@@ -3,7 +3,7 @@
         <div class="container">
             <div v-if="!loading" class="row justify-content-center repairbase">
                 <div class="col-7 col-md-9 col-sm-12 bg-light bg-opacity-50 p-1 m-4 repairform">
-                    <FormKit type="form" :actions="false" @submit = "sendForm">
+                    <FormKit type="form" :actions="false" @submit = "sendForm()">
                         <div class="pt-2 m-2">
                         <FormKit
                             type="text"
@@ -19,6 +19,7 @@
                                     'errormsg':true
                                 },
                             }"
+                            v-model="name"
                         />
                         </div>
                         <div class="pt-4 m-2">
@@ -61,30 +62,37 @@
 <script>
 import BaseLayout from '@layouts/BaseLayout.vue'
 import { useServiceStore } from '@stores/ServiceStore'
+import { useUser } from '@stores/UserStore.js'
 
 export default {
     data() {
         return {
             loading: true,
-            manufacturers: [],
+            name: '',
             services: [],
             serviceList: [],
             selectedServices: [],
-            estPrice: 0
+            estPrice: 0,
+            user: {}
         }
     },
     components:{
         BaseLayout
     },
+    async mounted() {
+        this.getServices();
+        this.user = await useUser().getUser()
+    },
     methods: {
         async sendForm(){
             if (this.selectedServices.length > 0) {
+                console.log(this.user.id);
                 const serviceStore = useServiceStore();
                 this.selectedServices.forEach(async serviceId => {
                     const send = await serviceStore.sendUserService({
-                        user_id: 1, //TODO: Get user's actual id
+                        user_id: this.user.id, //TODO: Get user's actual id
                         service_id: serviceId,
-                        phone_name: "teszt"
+                        phone_name: this.name
                     });
 
                     console.log(send);
@@ -106,9 +114,6 @@ export default {
 
             this.loading = false;
         }
-    },
-    async mounted() {
-        this.getServices();
     },
     watch: {
         selectedServices: function(val){
