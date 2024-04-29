@@ -40,7 +40,7 @@
                     <div class="row py-4">
                         <h4>Est. time:</h4>
                         <div class="input-group flex-nowrap">
-                            <input type="text" class="form-control" placeholder="60 minutes" aria-label="Email"
+                            <input type="text" class="form-control" :placeholder="estimateTime" aria-label="Email"
                                 aria-describedby="addon-wrapping" disabled>
                         </div>
                     </div>
@@ -88,6 +88,11 @@ export default {
     computed: {
         filteredServices() {
             return this.requestedServices.filter((service) => service.user.id === this.user.id);
+        },
+        estimateTime() {
+            return this.filteredServices.reduce((totalTime, service) => {
+                return totalTime + service.service.estimated_time;
+            }, 0);
         }
     }
 }

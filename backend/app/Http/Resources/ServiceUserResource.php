@@ -15,6 +15,7 @@ class ServiceUserResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            "id" => $this->id,
             "user" => new UserResource($this->user),
             "service" => new ServiceResource($this->service),
             "phone_name" => $this->phone_name

@@ -5,8 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ServiceUserRequest;
 use App\Http\Resources\ServiceUserResource;
 use App\Models\ServiceUser;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Gate;
 
 class ServiceUserController extends Controller
 {
@@ -18,8 +16,6 @@ class ServiceUserController extends Controller
 
     public function store(ServiceUserRequest $request)
     {
-        
-
         $data = $request->validated();
 
         $serviceuser = ServiceUser::create($data);
