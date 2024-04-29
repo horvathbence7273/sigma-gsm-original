@@ -89,12 +89,10 @@ export default {
                 const userStore = useUser();
                 this.selectedServices.forEach(async serviceId => {
                     const send = await userStore.sendUserService({
-                        user_id: this.user.id, //TODO: Get user's actual id
+                        user_id: this.user.id,
                         service_id: serviceId,
                         phone_name: this.name
                     });
-
-                    console.log(send);
                 });
             }
         },
@@ -102,7 +100,6 @@ export default {
             const store = useServiceStore();
             await store.getServices();
             this.services = store.services;
-
             this.serviceList = this.services.map(service => {
                 return {
                     label: `${service.name} - ${service.price}€`,

@@ -47,7 +47,6 @@ import BaseCard from '@components/BaseCard.vue'
 import BaseFooter from '@components/BaseFooter.vue'
 import { usePhoneStore } from '@stores/PhoneStore.js'
 import { mapState } from "pinia"
-import {http} from '@utils/http'
 
 export default {
     data() {

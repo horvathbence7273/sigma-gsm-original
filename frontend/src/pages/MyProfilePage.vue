@@ -24,10 +24,15 @@
                     <h2 class="pb-3">Active repairs</h2>
                     <div class="row">
                         <h4>List of active services</h4>
-                        <div class="px-3">
-                            <select class="form-select" v-for="service in requestedServices" :key="service.id">
-                                <option value="">{{ service?.service?.name }}</option>
-                        </select>
+                        <div class="px-3">                    
+                            <select class="form-select" v-if="requestedServices && requestedServices.length > 0">
+                                <option v-for="item in requestedServices" :key="item.id" :value="item.id">
+                                    {{ item.service.name }}
+                                </option>
+                            </select>
+                            <div v-else>
+                                <h3 class="errormsg">No services available.</h3>
+                            </div>
                         </div>
                     </div>
                     <div class="row py-4">
@@ -50,25 +55,31 @@ import { useUser } from '@stores/UserStore.js'
 import { useServiceStore } from '@stores/ServiceStore.js'
 
 export default {
-    components:{
+    components: {
         BaseLayout
     },
-    data(){
-        return{
-            loading : true,
+    data() {
+        return {
+            loading: true,
             requestedServices: [],
             user: {}
         }
     },
-    methods:{
-    async logout(){
-      await useUser().logout()
-      this.$router.push({name: 'home'})
-        }
-    },
-    async mounted(){
+    async mounted() {
+        this.getRequestedServices();
         this.user = await useUser().getUser()
-        this.requestedServices = await useServiceStore().getRequestedService()
+    },
+    methods: {
+        async logout() {
+            await useUser().logout();
+            this.$router.push({ name: 'home' });
+        },
+        async getRequestedServices() {
+            const store = useServiceStore();
+            await store.getRequestedService();
+            this.requestedServices = store.requestedServices;
+            console.log(this.requestedServices);
+        }
     }
 }
 </script>
