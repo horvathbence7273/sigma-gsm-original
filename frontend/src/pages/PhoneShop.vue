@@ -10,6 +10,7 @@
                 <div class="input-group">
                     <label class="input-group-text" for="inputGroupSelect01">Sorting</label>
                     <select v-model="selectedSortOption" @change="fetchSortedPhones" class="form-select" id="selectsort">
+                        <option value="" selected>Default</option>
                         <option value="price_asc">Price (Low to High)</option>
                         <option value="price_desc">Price (High to Low)</option>
                         <option value="name_asc">Name (A to Z)</option>
@@ -89,6 +90,9 @@ export default {
                     case "name_asc": this.filter="&name_sort=asc";
                     break;
                     case "name_desc": this.filter="&name_sort=desc";
+                    break;
+                    default: // For 'Default' option
+                    this.filter = ""; // Reset filter to default value
                     break;
                 };
             this.getPhones("phones?page=", this.filter)
