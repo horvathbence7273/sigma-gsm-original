@@ -7,8 +7,8 @@ export const usePhoneStore = defineStore('PhoneStore', {
         }
     },
     actions:{
-        async getPhones(url){
-            const response = await http.get(url)
+        async getPhones(url, filter){
+            const response = await http.get(url + filter)
             this.phones = response.data
         },
         async getPhone(id){

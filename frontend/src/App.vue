@@ -8,7 +8,7 @@ export default{
     RouterView
   },
   mounted(){
-    usePhoneStore().getPhones("phones")
+    usePhoneStore().getPhones("phones?page=1","")
     useServiceStore().getServices()
   }
 }

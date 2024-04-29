@@ -6,6 +6,7 @@ use App\Http\Requests\PhoneRequest;
 use App\Http\Resources\PhoneResource;
 use App\Models\Phone;
 use GuzzleHttp\Promise\Create;
+use GuzzleHttp\Psr7\Query;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
@@ -14,11 +15,32 @@ class PhoneController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        $data = Phone::paginate(9)->withPath("phones");
-        return PhoneResource::collection($data);
+    public function index(Request $request)
+{
+    $query = Phone::query();
+
+    if ($request->has('price_sort')) {
+        $priceSort = $request->input('price_sort');
+        if ($priceSort === 'asc') {
+            $query->orderBy('price', 'asc');
+        } elseif ($priceSort === 'desc') {
+            $query->orderBy('price', 'desc');
+        }
     }
+
+    if ($request->has('name_sort')) {
+        $nameSort = $request->input('name_sort');
+        if ($nameSort === 'asc') {
+            $query->orderBy('name', 'asc');
+        } elseif ($nameSort === 'desc') {
+            $query->orderBy('name', 'desc');
+        }
+    }
+
+    $data = $query->paginate(9)->withPath("phones");
+    
+    return PhoneResource::collection($data);
+}
 
     /**
      * Store a newly created resource in storage.
