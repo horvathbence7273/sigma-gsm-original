@@ -25,12 +25,8 @@
                     <div class="row">
                         <h4>List of active services</h4>
                         <div class="px-3">
-                            <select class="form-select">
-                            <option selected value="Default">Default</option>
-                            <option value="Price ascending">Price ascending</option>
-                            <option value="Price descending">Price descending</option>
-                            <option value="Name ascending">Name ascending</option>
-                            <option value="Name descending">Name descending</option>
+                            <select class="form-select" v-for="service in requestedServices" :key="service.id">
+                                <option value="">{{ service?.service?.name }}</option>
                         </select>
                         </div>
                     </div>
@@ -51,6 +47,7 @@
 <script>
 import BaseLayout from '@layouts/BaseLayout.vue'
 import { useUser } from '@stores/UserStore.js'
+import { useServiceStore } from '@stores/ServiceStore.js'
 
 export default {
     components:{
@@ -59,6 +56,7 @@ export default {
     data(){
         return{
             loading : true,
+            requestedServices: [],
             user: {}
         }
     },
@@ -70,6 +68,7 @@ export default {
     },
     async mounted(){
         this.user = await useUser().getUser()
+        this.requestedServices = await useServiceStore().getRequestedService()
     }
 }
 </script>

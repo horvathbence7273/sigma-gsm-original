@@ -3,13 +3,19 @@ import {http} from "@utils/http"
 
 export const useServiceStore = defineStore('serviceStore', {
     state(){
-        return{ services: []
+        return{ 
+            services: [],
+            requestedServices: []
         }
     },
     actions:{
         async getServices(){
             const response = await http.get("services")
             this.services = response.data.data
+        },
+        async getRequestedService(){
+            const response = await http.get("service_user")
+            this.requestedServices = response.data.data
         },
         async getService(id){
             const response = await http.get(`services/${id}`)
