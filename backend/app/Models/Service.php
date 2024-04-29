@@ -11,6 +11,6 @@ class Service extends Model
 
     public function users()
     {
-        return $this->belongsToMany(User::class)->withTimestamps();
+        return $this->belongsToMany(ServiceUser::class)->withTimestamps();
     }
 }
