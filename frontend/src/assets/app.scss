@@ -195,6 +195,9 @@ p>a{
 .row >.col-lg-8.col-md-12.col-sm-12.py-3 h2{
   color: $color-red;
 }
+.red{
+  color: $color-red;
+}
 .detail-btn{
   border-radius: map-get($input-style, border-radius);
   height: map-get($input-style, height);
@@ -265,7 +268,7 @@ p>a{
 }
 .kozep{
   display: flex;
-  justify-content: center; /* Center horizontally */
+  justify-content: center;
   align-items: center; 
 }
 #range1::-webkit-slider-runnable-track {
