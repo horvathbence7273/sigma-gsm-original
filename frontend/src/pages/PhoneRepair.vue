@@ -83,8 +83,8 @@ export default {
                 this.selectedServices.forEach(async serviceId => {
                     const send = await serviceStore.sendUserService({
                         user_id: 1, //TODO: Get user's actual id
-                        phone_id: parseInt(this.phoneId),
                         service_id: serviceId,
+                        phone_name: "teszt"
                     });
 
                     console.log(send);

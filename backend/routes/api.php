@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\PhoneController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\ServiceUserController;
 use App\Http\Controllers\UserController;
 
 /*
@@ -40,3 +41,5 @@ Route::middleware('auth:sanctum')->put('/services/{id}', [ServiceController::cla
 Route::middleware('auth:sanctum')->delete('/services/{id}', [ServiceController::class,"destroy"])->name("services.destroy")->whereNumber("id");
 
 Route::middleware('auth:sanctum')->get('/users', [UserController::class,"getUser"])->name("users.getUser");
+
+Route::post('/service_user', [ServiceUserController::class,"store"])->name("serviceuser.store");

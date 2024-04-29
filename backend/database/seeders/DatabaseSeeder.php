@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
     { 
         $this->call(UserSeeder::class);
 
-        \App\Models\User::factory(10)->create();
+        User::factory(10)->create();
 
         $this->call(ManufacturerSeeder::class);
         $this->call(PhoneSeeder::class);

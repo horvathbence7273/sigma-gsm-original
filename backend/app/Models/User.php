@@ -46,7 +46,7 @@ class User extends Authenticatable
 
     public function services()
     {
-        return $this->belongsToMany(Service::class)->withTimestamps();
+        return $this->belongsToMany(ServiceUser::class)->withTimestamps();
     }
     public function roles():BelongsToMany
     {

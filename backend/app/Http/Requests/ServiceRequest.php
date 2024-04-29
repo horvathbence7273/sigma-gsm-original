@@ -22,7 +22,7 @@ class ServiceRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'tring', 'max:255'],
+            'name' => ['required', 'string', 'max:255'],
             'description' => ['required','string'],
             'price' => ['required','numeric','min:0'],
             'estimated_time' => ['required','integer','min:0']
