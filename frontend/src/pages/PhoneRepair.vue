@@ -86,10 +86,9 @@ export default {
     methods: {
         async sendForm(){
             if (this.selectedServices.length > 0) {
-                console.log(this.user.id);
-                const serviceStore = useServiceStore();
+                const userStore = useUser();
                 this.selectedServices.forEach(async serviceId => {
-                    const send = await serviceStore.sendUserService({
+                    const send = await userStore.sendUserService({
                         user_id: this.user.id, //TODO: Get user's actual id
                         service_id: serviceId,
                         phone_name: this.name

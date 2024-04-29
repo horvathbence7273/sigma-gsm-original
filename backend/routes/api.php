@@ -42,4 +42,4 @@ Route::middleware('auth:sanctum')->delete('/services/{id}', [ServiceController::
 
 Route::middleware('auth:sanctum')->get('/users', [UserController::class,"getUser"])->name("users.getUser");
 
-Route::post('/service_user', [ServiceUserController::class,"store"])->name("serviceuser.store");
+Route::middleware('auth:sanctum')->post('/service_user', [ServiceUserController::class,"store"])->name("serviceuser.store");
