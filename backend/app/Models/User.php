@@ -4,7 +4,9 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -44,9 +46,9 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
-    public function services()
+    public function service_users():HasMany
     {
-        return $this->belongsToMany(ServiceUser::class)->withTimestamps();
+        return $this->hasMany(ServiceUser::class,"user_id","id")->withTimestamps();
     }
     public function roles():BelongsToMany
     {
