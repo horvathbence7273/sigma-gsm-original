@@ -19,14 +19,14 @@
             </div>
         </div>
         <div class="row">
-            <div v-for="phone in Phones()" :key="phone.id" class="col-lg-4 col-md-4 col-sm-12">
+            <div v-for="phone in Phones" :key="phone.id" class="col-lg-4 col-md-4 col-sm-12">
                 <BaseCard :phone="phone" />
             </div>
         </div>
         <div class="kozep">
             <ul v-if="phones && phones.meta && phones.meta.links" class="pagination">
                 <li v-for="link in phones.meta.links" class="page-item">
-                    <a role="button" @click="getPhones(link.url)" :class="{
+                    <a role="button" @click="getPhones(link.url,this.filter)" :class="{
                     'page-link': true,
                     'disabled': link.url === null,
                     'activ': link.active
@@ -55,50 +55,44 @@ export default {
             sortOption: 'Default',
             loading: true,
             selectedSortOption: '',
+            filter: ''
         }
     },
     computed: {
         ...mapState(usePhoneStore, ["phones", "getPhones"]),
-    },
-    methods: {
         Phones() {
             return this.phones.data
         },
+    },
+    methods: {
         fetchSortedPhones() {
-            let filter = "";
-            console.log("asd");
+
+            let activePage="";
+            var links = document.querySelectorAll('a.page-link.activ');
+
+            links.forEach(function(link) {
+                var span = link.querySelector('span');
+                if (span) {
+                    var text = span.textContent;
+                    activePage = text;
+                }
+            });
+            
+
+
             const option = document.getElementById("selectsort")
                 switch (option.value) {
-                    case "price_asc": filter="&price_sort=asc";
+                    case "price_asc": this.filter="&price_sort=asc";
                     break;
-                    case "price_desc": filter="&price_sort=desc";
+                    case "price_desc": this.filter="&price_sort=desc";
                     break;
-                    case "name_asc": filter="&name_sort=asc";
+                    case "name_asc": this.filter="&name_sort=asc";
                     break;
-                    case "name_desc": filter="&name_sort=desc";
+                    case "name_desc": this.filter="&name_sort=desc";
                     break;
-            };
-            console.log(filter)
-            this.getPhones("phones?page=1", filter)
-        },
-            /*if (this.selectedSortOption) {
-                const sortOptions = {
-                    price_asc: { sortBy: 'price', order: 'asc' },
-                    price_desc: { sortBy: 'price', order: 'desc' },
-                    name_asc: { sortBy: 'name', order: 'asc' },
-                    name_desc: { sortBy: 'name', order: 'desc' },
                 };
-        
-                const { sortBy, order } = sortOptions[this.selectedSortOption];
-
-                http.get(`/api/phones?price_sort=${sortBy}&name_sort=${sortBy}&order=${order}`)
-                    .then(response => {
-                        this.phones = response.data.data; // Assuming API response has a 'data' property
-                    })
-                    .catch(error => {
-                        console.error('Error fetching sorted phones:', error);
-                    });
-            }*/
+            this.getPhones("phones?page=", this.filter)
+        },
         
     },
     components: {
