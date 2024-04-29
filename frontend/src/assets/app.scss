@@ -173,6 +173,8 @@ p>a{
   border: 3px solid grey;
   border-radius: 5px;
   transition: transform 0.3s ease;
+  max-height: 100vh;
+  min-height: 60vh;
 }
 .shopcard:hover {
   border: 3px solid $color-blue;
@@ -536,7 +538,8 @@ margin:0% 3%;
   }
   .loginlogobig {
     display: none;
-  }  
+  }
+  
 }
 @media screen and (min-width: 767px){
   .loginlogosmall img{
@@ -551,6 +554,9 @@ margin:0% 3%;
   .registerlogosmall h2{
     display: none;
   }
+  .shopcard{
+    min-height: 60vh;
+  }
 }
 
 @media screen and (max-width: 768px) {
@@ -558,4 +564,9 @@ margin:0% 3%;
     border-left: none;
   }
 
+}
+@media screen and (max-width:991px){
+  .shopcard {
+    min-height: 40vh;
+  }
 }
