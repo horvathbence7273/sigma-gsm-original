@@ -54,6 +54,15 @@
                         </FormKit>
                     </div>
                     </FormKit>
+                    <div class="toast position-fixed top-50 start-50 translate-middle" role="alert" aria-live="assertive" aria-atomic="true" :class="{ 'show': successToast }" :style="{ zIndex: successToast ? '1051' : '0', width: '300px' }">
+                        <div class="toast-header">
+                            <span class="me-auto"></span>
+                            <button type="button" class="btn-close" @click="successToast = false" aria-label="Close"></button>
+                        </div>
+                        <div class="toast-body bg-success text-white d-flex justify-content-center align-items-center" style="height: 150px;">
+                            Form submitted successfully!
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -73,7 +82,8 @@ export default {
             serviceList: [],
             selectedServices: [],
             estPrice: 0,
-            user: {}
+            user: {},
+            successToast: false
         }
     },
     components:{
@@ -95,6 +105,7 @@ export default {
                     });
                 });
             }
+            this.successToast = true;
         },
         async getServices(){
             const store = useServiceStore();
