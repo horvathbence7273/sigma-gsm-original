@@ -10,13 +10,15 @@
                     <div class="row">
                         <h4>Full name:</h4>
                         <div class="input-group flex-nowrap">
-                            <input type="text" class="form-control" :placeholder="user.name" aria-label="Username" aria-describedby="addon-wrapping" disabled>
+                            <input type="text" class="form-control" :placeholder="user.name" aria-label="Username"
+                                aria-describedby="addon-wrapping" disabled>
                         </div>
                     </div>
                     <div class="row py-4">
                         <h4>Email address:</h4>
                         <div class="input-group flex-nowrap">
-                            <input type="text" class="form-control" :placeholder="user.email" aria-label="Email" aria-describedby="addon-wrapping" disabled>
+                            <input type="text" class="form-control" :placeholder="user.email" aria-label="Email"
+                                aria-describedby="addon-wrapping" disabled>
                         </div>
                     </div>
                 </div>
@@ -24,9 +26,9 @@
                     <h2 class="pb-3">Active repairs</h2>
                     <div class="row">
                         <h4>List of active services</h4>
-                        <div class="px-3">                    
-                            <select class="form-select" v-if="requestedServices && requestedServices.length > 0">
-                                <option v-for="item in requestedServices" :key="item.id" :value="item.id">
+                        <div class="px-3">
+                            <select class="form-select" v-if="filteredServices.length > 0">
+                                <option v-for="item in filteredServices" :key="item.id" :value="item.id">
                                     {{ item.service.name }}
                                 </option>
                             </select>
@@ -38,14 +40,16 @@
                     <div class="row py-4">
                         <h4>Est. time:</h4>
                         <div class="input-group flex-nowrap">
-                            <input type="text" class="form-control" placeholder="60 minutes" aria-label="Email" aria-describedby="addon-wrapping" disabled>
+                            <input type="text" class="form-control" placeholder="60 minutes" aria-label="Email"
+                                aria-describedby="addon-wrapping" disabled>
                         </div>
                     </div>
                     <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                        <button class="btn btn-exit" type="button" v-on:click="logout()">Logout <i class="bi bi-box-arrow-right"></i></button>
+                        <button class="btn btn-exit" type="button" v-on:click="logout()">Logout <i
+                                class="bi bi-box-arrow-right"></i></button>
                     </div>
                 </div>
-            </div>           
+            </div>
         </div>
     </BaseLayout>
 </template>
@@ -79,6 +83,11 @@ export default {
             await store.getRequestedService();
             this.requestedServices = store.requestedServices;
             console.log(this.requestedServices);
+        }
+    },
+    computed: {
+        filteredServices() {
+            return this.requestedServices.filter((service) => service.user.id === this.user.id);
         }
     }
 }
