@@ -67,7 +67,43 @@ export const router = createRouter({
         requiresAuth: true,
         title: 'Profile'
       }
-    }
+    },
+    {
+      path: '/Contact',
+      name: 'contactus',
+      component: () => import('@pages/legal/ContactPage.vue'),
+      meta: {
+        requiresAuth: false,
+        title: 'Contact Us'
+      }
+    },
+    {
+      path: '/Services',
+      name: 'services',
+      component: () => import('@pages/legal/ServicesPage.vue'),
+      meta: {
+        requiresAuth: false,
+        title: 'Our Services'
+      }
+    },
+    {
+      path: '/PrivacyPolicy',
+      name: 'privacypolicy',
+      component: () => import('@pages/legal/PrivacyPolicyPage.vue'),
+      meta: {
+        requiresAuth: false,
+        title: 'Privacy Policy'
+      }
+    },
+    {
+      path: '/TermsAndConditions',
+      name: 'termsandconditions',
+      component: () => import('@pages/legal/TermsAndConditionsPage.vue'),
+      meta: {
+        requiresAuth: false,
+        title: 'Terms & Conditions'
+      }
+    },
   ]
 })
 

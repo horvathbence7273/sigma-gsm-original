@@ -3,11 +3,10 @@
 <div class="footer">
 <div class="row">
 <ul>
-<li><a href="#">Contact us</a></li>
-<li><a href="#">Our Services</a></li>
-<li><a href="#">Privacy Policy</a></li>
-<li><a href="#">Terms & Conditions</a></li>
-<li><a href="#">Career</a></li>
+<li><RouterLink class="nav-link" :to="{name: 'contactus'}">Contact us</RouterLink></li>
+<li><RouterLink class="nav-link" :to="{name: 'services'}">Our Services</RouterLink></li>
+<li><RouterLink class="nav-link" :to="{name: 'privacypolicy'}">Privacy Policy</RouterLink></li>
+<li><RouterLink class="nav-link" :to="{name: 'termsandconditions'}">Terms & Conditions</RouterLink></li>
 </ul>
 </div>
 
