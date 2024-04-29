@@ -16,7 +16,7 @@ class ServiceUserResource extends JsonResource
     {
         return [
             "user" => new UserResource($this->user),
-            "services" => ServiceResource::collection($this->services),
+            "service" => new ServiceResource($this->service),
             "phone_name" => $this->phone_name
         ];
     }

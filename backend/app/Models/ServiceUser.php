@@ -4,7 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class ServiceUser extends Model
 {
@@ -15,12 +17,12 @@ class ServiceUser extends Model
         "service_id",
         "phone_name"
     ];
-    public function users():HasMany
+    public function user():BelongsTo
     {
-        return $this->hasMany(User::class);
+        return $this->belongsTo(User::class,"user_id","id");
     }
-    public function services():HasMany
+    public function service():BelongsTo
     {
-        return $this->hasMany(Service::class);
+        return $this->belongsTo(Service::class,"service_id","id");
     }
 }
