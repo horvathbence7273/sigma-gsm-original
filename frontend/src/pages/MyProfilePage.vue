@@ -21,6 +21,9 @@
                                 aria-describedby="addon-wrapping" disabled>
                         </div>
                     </div>
+                    <div v-if="user.role === 'admin' && user" class="d-grid gap-2 d-md-flex justify-content-md-start">
+                        <button class="btn btn-edit" type="button"><RouterLink :to="{name: 'admin'}"> Edit data </RouterLink><i class="bi bi-box-arrow-right"></i></button>
+                    </div>
                 </div>
                 <div class="col-md-6 col-sm-12 py-2">
                     <h2 class="pb-3">Active repairs</h2>
@@ -33,20 +36,18 @@
                                 </option>
                             </select>
                             <div v-else>
-                                <h3 class="errormsg">No services available.</h3>
+                                <h4 class="errormsg text-center">No services available.</h4>
                             </div>
                         </div>
                     </div>
                     <div class="row py-4">
                         <h4>Est. time:</h4>
                         <div class="input-group flex-nowrap">
-                            <input type="text" class="form-control" :placeholder="estimateTime" aria-label="Email"
-                                aria-describedby="addon-wrapping" disabled>
+                            <input type="text" class="form-control" :placeholder="estimateTime" disabled>
                         </div>
                     </div>
                     <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                        <button class="btn btn-exit" type="button" v-on:click="logout()">Logout <i
-                                class="bi bi-box-arrow-right"></i></button>
+                        <button class="btn btn-exit" type="button" v-on:click="logout()">Logout <i class="bi bi-box-arrow-right"></i></button>
                     </div>
                 </div>
             </div>

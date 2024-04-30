@@ -98,7 +98,7 @@ export default {
             if (this.selectedServices.length > 0) {
                 const userStore = useUser();
                 this.selectedServices.forEach(async serviceId => {
-                    const send = await userStore.sendUserService({
+                     await userStore.sendUserService({
                         user_id: this.user.id,
                         service_id: serviceId,
                         phone_name: this.name

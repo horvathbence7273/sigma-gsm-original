@@ -26,12 +26,12 @@ export const useServiceStore = defineStore('serviceStore', {
             this.services.push(response.data.data)
         },
         async editService(id, serviceData){
-            const response = await http.put(`services/${id}`,serviceData)
+            const response = await http.put(`services/${id}`,serviceData, this.getAuthData())
             const idx = this.services.findIndex(x => x.id === id)
             this.services.splice(idx,1,response.data.data)
         },
         async deleteService(id){
-            await http.delete(`services/${id}`)
+            await http.delete(`services/${id}`, null, this.getAuthData())
             const idx = this.services.findIndex(x => x.id === id)
             this.services.splice(idx,1)
         },

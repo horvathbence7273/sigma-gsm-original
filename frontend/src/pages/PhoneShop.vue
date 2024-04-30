@@ -67,7 +67,6 @@ export default {
     },
     methods: {
         fetchSortedPhones() {
-
             let activePage="";
             var links = document.querySelectorAll('a.page-link.activ');
 
@@ -79,8 +78,6 @@ export default {
                 }
             });
             
-
-
             const option = document.getElementById("selectsort")
                 switch (option.value) {
                     case "price_asc": this.filter="&price_sort=asc";
