@@ -401,11 +401,29 @@ span i{
 }
 .btn-exit:hover{
   background-color: transparent;
-  border: 1px solid $color-red;
+  border: 1px solid green;
   color: black;
 }
 .btn-exit i{
   font-size: 1rem;
+}
+.btn-edit{
+  background-color: green;
+  color: white;
+}
+.btn-edit:hover{
+  background-color: transparent;
+  border: 1px solid green;
+  color: black;
+}
+.btn-edit i{
+  font-size: 1rem;
+}
+.btn-edit a{
+  color: white;
+}
+.btn-edit:hover a{
+  color: black;
 }
 
 .footer{

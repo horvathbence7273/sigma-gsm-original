@@ -104,6 +104,15 @@ export const router = createRouter({
         title: 'Terms & Conditions'
       }
     },
+    {
+      path: '/Admin',
+      name: 'admin',
+      component: () => import('@pages/AdminPage.vue'),
+      meta: {
+        requiresAuth: true,
+        title: 'Admin'
+      }
+    }
   ]
 })
 
