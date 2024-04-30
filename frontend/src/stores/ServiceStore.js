@@ -5,7 +5,8 @@ export const useServiceStore = defineStore('serviceStore', {
     state(){
         return{ 
             services: [],
-            requestedServices: []
+            requestedServices: [],
+            token: null
         }
     },
     actions:{
@@ -46,5 +47,10 @@ export const useServiceStore = defineStore('serviceStore', {
                 return {}
             }
         }     
+    },
+    getters:{
+        isLoggedIn(){
+            return this.token !== null;
+        }
     }
 })
