@@ -8,6 +8,7 @@ $input-style: (
 );
 $color-red: rgb(238, 47, 47);
 $color-blue: rgb(65, 65, 247);
+$color-yellow: rgb(219, 173, 23);
 $color-xiaomi: #FF6700;
 $color-apple: #555555;
 $color-samsung: #1428A0;
@@ -408,12 +409,12 @@ span i{
   font-size: 1rem;
 }
 .btn-edit{
-  background-color: green;
+  background-color: $color-yellow;
   color: white;
 }
 .btn-edit:hover{
   background-color: transparent;
-  border: 1px solid green;
+  border: 1px solid $color-yellow;
   color: black;
 }
 .btn-edit i{

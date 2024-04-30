@@ -1,6 +1,6 @@
 <template>
     <BaseLayout>
-        <div class="container-fluid bg-grey mt-5 px-5 rounded p-4">
+        <div class="container-fluid bg-grey my-4 px-5 rounded p-3">
             <div class="mb-5">
                 <h2 class="text-center pb-2">Services</h2>
                 <table class="table table-hover">
@@ -17,28 +17,7 @@
                             <td>{{ service.name }}</td>
                             <td>{{ service.price }} $USD</td>
                             <td>{{ service.estimated_time }} minutes</td>
-                            <td>Edit <button class="btn btn-exit" type="button">Delete <i class="bi bi-trash"></i></button></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Phones Table -->
-            <div>
-                <h2 class="text-center pb-2">Phones</h2>
-                <table class="table">
-                    <thead class="table-dark">
-                        <tr>
-                            <th scope="col">Phone Name</th>
-                            <th scope="col">Price</th>
-                            <th scope="col">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="phone in Phones" :key="phone.id">
-                            <td>{{ phone.name }}</td>
-                            <td>{{ phone.price }} $USD</td>
-                            <td>Edit <button class="btn btn-exit" type="button">Delete <i class="bi bi-trash"></i></button></td>
+                            <td><button class="btn btn-edit" type="button">Edit <i class="bi bi-pencil"></i></button> <button class="btn btn-exit" type="button" @click="deleteService(service.id)">Delete <i class="bi bi-trash"></i></button></td>
                         </tr>
                     </tbody>
                 </table>
@@ -74,6 +53,10 @@ export default {
             const userStore = useUser();
             await userStore.sendUserService();
             this.successToast = true;
+        },
+        async deleteService(id){
+            const serviceStore = useServiceStore();
+            await serviceStore.deleteService(id)
         }
     }
 }
