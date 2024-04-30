@@ -23,27 +23,27 @@ class AuthServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::define('phones.store', function (User $user) {
-            return $user->auth_level >= 2;
+            return $user->role == "admin";
         });
 
         Gate::define('phones.update', function (User $user) {
-            return $user->auth_level >= 2;
+            return $user->role == "admin";
         });
 
         Gate::define('phones.destroy', function (User $user) {
-            return $user->auth_level >= 3;
+            return $user->role == "admin";
         });
-        
+
         Gate::define('services.store', function (User $user) {
-            return $user->auth_level >= 2;
+            return $user->role == "admin";
         });
 
         Gate::define('services.update', function (User $user) {
-            return $user->auth_level >= 2;
+            return $user->role == "admin";
         });
 
         Gate::define('services.destroy', function (User $user) {
-            return $user->auth_level >= 3;
+            return $user->role == "admin";
         });
     }
 }

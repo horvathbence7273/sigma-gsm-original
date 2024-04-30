@@ -37,9 +37,9 @@ Route::middleware('auth:sanctum')->delete('/phones/{id}', [PhoneController::clas
 
 Route::get('/services', [ServiceController::class,"index"])->name("services.index");
 Route::get('/services/{id}', [ServiceController::class,"show"])->name("services.show")->whereNumber("id");
-Route::middleware('auth:sanctum')->post('/services', [ServiceController::class,"store"])->name("services.store");
-Route::middleware('auth:sanctum')->put('/services/{id}', [ServiceController::class,"update"])->name("services.update")->whereNumber("id");
-Route::middleware('auth:sanctum')->delete('/services/{id}', [ServiceController::class,"destroy"])->name("services.destroy")->whereNumber("id");
+Route::post('/services', [ServiceController::class,"store"])->name("services.store");
+Route::put('/services/{id}', [ServiceController::class,"update"])->name("services.update")->whereNumber("id");
+Route::delete('/services/{id}', [ServiceController::class,"destroy"])->name("services.destroy")->whereNumber("id");
 
 Route::middleware('auth:sanctum')->get('/users', [UserController::class,"getUser"])->name("users.getUser");
 

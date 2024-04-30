@@ -9,6 +9,7 @@ $input-style: (
 $color-red: rgb(238, 47, 47);
 $color-blue: rgb(65, 65, 247);
 $color-yellow: rgb(219, 173, 23);
+$color-green: rgb(14, 92, 4);
 $color-xayomi: #FF6700;
 $color-apfel: #555555;
 $color-singsung: #1428A0;
@@ -424,6 +425,25 @@ span i{
   color: white;
 }
 .btn-edit:hover a{
+  color: black;
+}
+
+.btn-save{
+  background-color: $color-green;
+  color: white;
+}
+.btn-save:hover{
+  background-color: transparent;
+  border: 1px solid $color-green;
+  color: black;
+}
+.btn-save i{
+  font-size: 1rem;
+}
+.btn-save a{
+  color: white;
+}
+.btn-save:hover a{
   color: black;
 }
 
