@@ -82,7 +82,6 @@ export default {
             const store = useServiceStore();
             await store.getRequestedService();
             this.requestedServices = store.requestedServices;
-            console.log(this.requestedServices);
         }
     },
     computed: {

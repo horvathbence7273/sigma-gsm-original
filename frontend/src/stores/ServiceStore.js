@@ -14,7 +14,7 @@ export const useServiceStore = defineStore('serviceStore', {
             this.services = response.data.data
         },
         async getRequestedService(){
-            const response = await http.get("service_user")
+            const response = await http.get("service_user", null, this.getAuthData())
             this.requestedServices = response.data.data
         },
         async getService(id){
@@ -34,6 +34,17 @@ export const useServiceStore = defineStore('serviceStore', {
             await http.delete(`services/${id}`)
             const idx = this.services.findIndex(x => x.id === id)
             this.services.splice(idx,1)
+        },
+        getAuthData() {
+            if (this.isLoggedIn) {
+                return {
+                    headers: {
+                        'Authorization': `Bearer ${this.token}`
+                    }
+                }
+            } else {
+                return {}
+            }
         }     
     }
 })
