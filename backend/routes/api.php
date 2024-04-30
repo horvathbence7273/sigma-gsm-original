@@ -7,6 +7,7 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\PhoneController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\ServiceUserController;
+use App\Http\Controllers\PhoneUserController;
 use App\Http\Controllers\UserController;
 
 /*
@@ -44,3 +45,6 @@ Route::middleware('auth:sanctum')->get('/users', [UserController::class,"getUser
 
 Route::post('/service_user', [ServiceUserController::class,"store"])->name("serviceuser.store");
 Route::get('/service_user', [ServiceUserController::class,"index"])->name("serviceuser.index");
+
+Route::post('/phone_user', [PhoneUserController::class,"store"])->name("phoneuser.store");
+Route::get('/phone_user', [PhoneUserController::class,"index"])->name("phoneuser.index");

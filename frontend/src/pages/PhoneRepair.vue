@@ -60,7 +60,7 @@
                             <button type="button" class="btn-close" @click="successToast = false" aria-label="Close"></button>
                         </div>
                         <div class="toast-body bg-success text-white d-flex justify-content-center align-items-center" style="height: 150px;">
-                            Form submitted successfully!
+                            You have succesfully applied for a repair!
                         </div>
                     </div>
                 </div>

@@ -9,9 +9,9 @@ $input-style: (
 $color-red: rgb(238, 47, 47);
 $color-blue: rgb(65, 65, 247);
 $color-yellow: rgb(219, 173, 23);
-$color-xiaomi: #FF6700;
-$color-apple: #555555;
-$color-samsung: #1428A0;
+$color-xayomi: #FF6700;
+$color-apfel: #555555;
+$color-singsung: #1428A0;
 $color-android: #3DDC84;
 
 #app {
@@ -368,14 +368,14 @@ span i{
 .my-4 h1, a{
   color: black;
 }
-.Xiaomi{
-  background-color: $color-xiaomi;
+.Xayomi{
+  background-color: $color-xayomi;
 }
-.Apple{
-  background-color: $color-apple;
+.Apfel{
+  background-color: $color-apfel;
 }
-.Samsung{
-  background-color: $color-samsung;
+.Singsung{
+  background-color: $color-singsung;
 }
 .Android{
   background-color: $color-android;

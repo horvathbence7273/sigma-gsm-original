@@ -28,6 +28,10 @@ export const useUser = defineStore('user', {
             const response = await http.post("service_user", serviceData, this.getAuthData());
             return response;
         },
+        async sendUserPhone(phoneData){
+            const response = await http.post("phone_user", phoneData, this.getAuthData());
+            return response;
+        },
         getAuthData() {
             if (this.isLoggedIn) {
                 return {

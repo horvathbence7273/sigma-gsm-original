@@ -50,6 +50,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(ServiceUser::class,"user_id","id")->withTimestamps();
     }
+    public function phone_users():HasMany
+    {
+        return $this->hasMany(PhoneUser::class,"user_id","id")->withTimestamps();
+    }
     public function roles():BelongsToMany
     {
         return $this->belongsToMany(Role::class,"role_user");

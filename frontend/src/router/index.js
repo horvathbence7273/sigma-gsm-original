@@ -69,15 +69,6 @@ export const router = createRouter({
       }
     },
     {
-      path: '/Contact',
-      name: 'contactus',
-      component: () => import('@pages/legal/ContactPage.vue'),
-      meta: {
-        requiresAuth: false,
-        title: 'Contact Us'
-      }
-    },
-    {
       path: '/Services',
       name: 'services',
       component: () => import('@pages/legal/ServicesPage.vue'),
