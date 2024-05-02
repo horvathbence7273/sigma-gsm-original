@@ -1,5 +1,6 @@
 import {defineStore} from 'pinia'
 import {http} from "@utils/http"
+import { useUser } from '@stores/UserStore.js'
 
 export const useServiceStore = defineStore('serviceStore', {
     state(){
@@ -15,7 +16,7 @@ export const useServiceStore = defineStore('serviceStore', {
             this.services = response.data.data
         },
         async getRequestedService(){
-            const response = await http.get("service_user", null, this.getAuthData())
+            const response = await http.get("service_user", null, useUser().getAuthData())
             this.requestedServices = response.data.data
         },
         async getService(id){
@@ -23,30 +24,19 @@ export const useServiceStore = defineStore('serviceStore', {
             return response.data.data
         },
         async createService(serviceData){
-            const response = await http.post(`services`, serviceData)
+            const response = await http.post(`services`, serviceData, useUser().getAuthData())
             this.services.push(response.data.data)
         },
         async editService(id, serviceData){
-            const response = await http.put(`services/${id}`,serviceData, this.getAuthData())
+            const response = await http.put(`services/${id}`,serviceData, useUser().getAuthData())
             const idx = this.services.findIndex(x => x.id === id)
             this.services.splice(idx,1,response.data.data)
         },
         async deleteService(id){
-            await http.delete(`services/${id}`, null, this.getAuthData())
+            await http.delete(`services/${id}`, null, useUser().getAuthData())
             const idx = this.services.findIndex(x => x.id === id)
             this.services.splice(idx,1)
-        },
-        getAuthData() {
-            if (this.isLoggedIn) {
-                return {
-                    headers: {
-                        'Authorization': `Bearer ${this.token}`
-                    }
-                }
-            } else {
-                return {}
-            }
-        }     
+        }    
     },
     getters:{
         isLoggedIn(){

@@ -107,6 +107,7 @@ import BaseLayout from '@layouts/BaseLayout.vue'
 import { useServiceStore } from '@stores/ServiceStore.js'
 import { usePhoneStore } from '@stores/PhoneStore.js'
 import { mapState } from "pinia"
+import { useUser } from '@stores/UserStore.js'
 
 export default {
     data(){
