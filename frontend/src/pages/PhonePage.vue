@@ -1,7 +1,7 @@
 <template>
     <BaseLayout>
         <div class="my-4 px-5 product">
-            <h1><RouterLink :to="{name: 'shop'}"><i class="bi bi-arrow-left "></i></RouterLink> {{ phone.name }}</h1>
+            <h1><RouterLink :to="{name: 'shop'}"><i class="bi bi-arrow-left backinblack"></i></RouterLink> {{ phone.name }}</h1>
             <div class="container bg-white px-5 py-5">
                 <div class="row">
                     <div class="col-lg-4 col-md-12 col-sm-12">
@@ -10,7 +10,7 @@
                 <div class="col-lg-8 col-md-12 col-sm-12 py-3 bg-grey">
                     <div class="row">
                         <div class="col-lg-6 col-md-6 col-sm-12">
-                            <h2>{{ phone.price }} $USD</h2>
+                            <h2>{{ phone.price }} $</h2>
                         </div>
                         <div class="col-lg-6 col-md-6 col-sm-12 border1">
                             <h5><span>Brand:</span></h5>

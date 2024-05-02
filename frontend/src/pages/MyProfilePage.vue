@@ -41,7 +41,7 @@
                         </div>
                     </div>
                     <div class="row py-4">
-                        <h4>Est. time:</h4>
+                        <h4>Estimated time:</h4>
                         <div class="input-group flex-nowrap">
                             <input type="text" class="form-control" :placeholder="estimateTime" disabled>
                         </div>

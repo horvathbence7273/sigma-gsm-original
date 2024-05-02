@@ -1,10 +1,6 @@
 <template>
     <BaseLayout>
         <div class="row mt-3 mx-3">
-            <div class="col-md-3 col-sm-5 filter mb-2">
-                <input id="range1" type="range" max="1500" min="0" v-model="priceFilter" />
-                <p>Max Price: ${{ priceFilter }}</p>
-            </div>
             <div class="col-md-5 col-sm-2"></div>
             <div class="col-md-4 col-sm-5">
                 <div class="input-group">

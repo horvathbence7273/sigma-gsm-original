@@ -20,7 +20,7 @@
                         </li>
                     </ul>
                 </div>
-                    <RouterLink v-if="isLoggedIn == true" class="nav-link" :to="{name: 'profile'}"><span v-if="user.role === 'admin'" class="red">Admin</span><span v-if="user.role !== 'admin'">My profile</span></RouterLink>
+                    <RouterLink v-if="isLoggedIn == true" class="nav-link" :to="{name: 'profile'}"><span v-if="user.role === 'admin'">Admin</span><span v-if="user.role !== 'admin'">My profile</span></RouterLink>
                     <RouterLink v-if="isLoggedIn == false" class="nav-link" :to="{name: 'login'}">Login</RouterLink>
             </div>
         </div>

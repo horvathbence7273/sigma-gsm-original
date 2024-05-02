@@ -9,7 +9,7 @@
                             type="text"
                             name="model"
                             label="Your phone's model:"
-                            placeholder="Like 'Apple Iphone 11 pro max'"
+                            placeholder="Like 'Xayomi Blueyu 15'"
                             validation="required"
                             :validation-messages="{
                                 required: 'You must not leave this empty!'
@@ -113,7 +113,7 @@ export default {
             this.services = store.services;
             this.serviceList = this.services.map(service => {
                 return {
-                    label: `${service.name} - ${service.price}€`,
+                    label: `${service.name} - ${service.price}$`,
                     value: service.id,
                     help: `${service.description} - ${service.estimated_time} mins.`
                 }

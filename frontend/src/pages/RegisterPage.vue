@@ -98,7 +98,7 @@
                         >
                         Register
                         </FormKit>
-                        <span><p>Already a member? <RouterLink :to="{name: 'login'}">Login</RouterLink></p></span>
+                        <span><p>Already a member? <RouterLink :to="{name: 'login'}" class="loginlink">Login</RouterLink></p></span>
                     </FormKit>
                 </div> 
             </div>

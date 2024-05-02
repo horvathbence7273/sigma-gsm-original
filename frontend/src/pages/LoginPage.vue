@@ -63,7 +63,7 @@
                         >
                         Login
                         </FormKit>
-                        <span><p>Not a member yet? <RouterLink :to="{name: 'register'}">Register</RouterLink></p></span>
+                        <span><p>Not a member yet? <RouterLink :to="{name: 'register'}" class="registerlink">Register</RouterLink></p></span>
                     </FormKit>
                 </div> 
             </div>
