@@ -19,7 +19,8 @@
                             <td>{{ service.estimated_time }} minutes</td>
                             <td>
                                 <button class="btn btn-edit" type="button" data-bs-toggle="modal"
-                                    data-bs-target="#staticBackdrop" @click="editableService = service">Edit <i class="bi bi-pencil"></i></button>
+                                    data-bs-target="#staticBackdrop" @click="editableService = service">Edit <i
+                                        class="bi bi-pencil"></i></button>
                                 &nbsp;
                                 <button class="btn btn-exit" type="button" @click="deleteService(service.id)">Delete <i
                                         class="bi bi-trash"></i></button>
@@ -28,41 +29,35 @@
                     </tbody>
                 </table>
             </div>
-            <button class="btn btn-save" type="button" data-bs-toggle="modal" data-bs-target="#upload"><i class="bi bi-plus-circle-dotted"></i> New Service</button>
+            <button class="btn btn-save" type="button" data-bs-toggle="modal" data-bs-target="#upload"><i
+                    class="bi bi-plus-circle-dotted"></i> New Service</button>
             <div class="modal fade" id="upload" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="staticBackdropLabel">New Service</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <form>
-                            <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Name:</label>
-                                <input type="text" class="form-control" v-model="NewName">
-                            </div>
-                            <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Description:</label>
-                                <input type="text" class="form-control" v-model="NewDescription">
-                            </div>
-                            <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Price:</label>
-                                <input type="text" class="form-control" v-model="NewPrice">
-                            </div>
-                            <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Estimated time:</label>
-                                <input type="text" class="form-control" v-model="NewTime">
-                            </div>
-                        </form>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-save"  @click="uploadService()">Upload</button>
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="staticBackdropLabel">New Service</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <FormKit type="form" :actions="false" @submit="uploadService()">
+                                <FormKit type="text" label="Name:" id="new-name" v-model="NewName"
+                                    :validation="'required'" />
+                                <FormKit type="text" label="Description:" id="new-description" v-model="NewDescription"
+                                    :validation="'required'" />
+                                <FormKit type="text" label="Price:" id="new-price" v-model="NewPrice"
+                                    :validation="'required|number'" />
+                                <FormKit type="text" label="Estimated time:" id="new-time" v-model="NewTime"
+                                    :validation="'required|number'" />
+                            </FormKit>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-save" @click="uploadService()"
+                                data-bs-dismiss="modal">Upload</button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
         </div>
         <div class="modal fade" id="staticBackdrop" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog">
@@ -74,26 +69,33 @@
                     <div class="modal-body">
                         <form>
                             <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Old name: {{ editableService.name }}</label>
-                                <input type="text" class="form-control" id="new-name" placeholder="New name" v-model="name">
+                                <label for="recipient-name" class="col-form-label">Old name: {{ editableService.name
+                                    }}</label>
+                                <input type="text" class="form-control" id="new-name" placeholder="New name"
+                                    v-model="name">
                             </div>
                             <div class="mb-3">
                                 <label for="recipient-name" class="col-form-label">Description </label>
-                                <input type="text" class="form-control" id="description" :placeholder=" editableService.description" v-model="description" disabled>
+                                <input type="text" class="form-control" id="description"
+                                    :placeholder="editableService.description" v-model="description" disabled>
                             </div>
                             <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Old price: {{ editableService.price }} $USD</label>
-                                <input type="text" class="form-control" id="new-price" placeholder="New price" v-model="price">
+                                <label for="recipient-name" class="col-form-label">Old price: {{ editableService.price
+                                    }} $USD</label>
+                                <input type="text" class="form-control" id="new-price" placeholder="New price"
+                                    v-model="price">
                             </div>
                             <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Old estimated time: {{ editableService.estimated_time }}</label>
-                                <input type="text" class="form-control" id="new-time" placeholder="New estimated time" v-model="time">
+                                <label for="recipient-name" class="col-form-label">Old estimated time: {{
+                            editableService.estimated_time }}</label>
+                                <input type="text" class="form-control" id="new-time" placeholder="New estimated time"
+                                    v-model="time">
                             </div>
                         </form>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-save" @click="sendForm()">Save changes</button>
+                        <button type="button" class="btn btn-save" @click="updateService()" data-bs-dismiss="modal">Save changes</button>
                     </div>
                 </div>
             </div>
@@ -105,11 +107,10 @@ import BaseLayout from '@layouts/BaseLayout.vue'
 import { useServiceStore } from '@stores/ServiceStore.js'
 import { usePhoneStore } from '@stores/PhoneStore.js'
 import { mapState } from "pinia"
-import { useUser } from '@stores/UserStore.js'
 
 export default {
-    data(){
-        return{
+    data() {
+        return {
             editableService: { id: null },
             name: '',
             price: 0,
@@ -138,7 +139,7 @@ export default {
         }
     },
     methods: {
-        async sendForm() {
+        async updateService() {
             const ServicerStore = useServiceStore();
             await ServicerStore.editService(this.editableService.id, {
                 name: this.name,
@@ -152,7 +153,7 @@ export default {
             const serviceStore = useServiceStore();
             await serviceStore.deleteService(id)
         },
-        async uploadService(){
+        async uploadService() {
             const ServicerStore = useServiceStore();
             await ServicerStore.createService({
                 name: this.NewName,
