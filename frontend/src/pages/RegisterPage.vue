@@ -100,6 +100,15 @@
                         </FormKit>
                         <span><p>Already a member? <RouterLink :to="{name: 'login'}" class="loginlink">Login</RouterLink></p></span>
                     </FormKit>
+                    <div class="toast position-fixed top-50 start-50 translate-middle" role="alert" aria-live="assertive" aria-atomic="true" :class="{ 'show': successToast }" :style="{ zIndex: successToast ? '1051' : '0', width: '300px' }">
+                        <div class="toast-header">
+                            <span class="me-auto"></span>
+                            <button type="button" class="btn-close" @click="successToast = false" aria-label="Close"></button>
+                        </div>
+                        <div class="toast-body bg-success text-white d-flex justify-content-center align-items-center" style="height: 150px;">
+                            <span>You have succesfully registered an account! You will be redirected to login in 5 seconds, or click <RouterLink :to="{name: 'login'}" class="loginlink">here </RouterLink>to go now.</span>
+                        </div>
+                    </div>
                 </div> 
             </div>
         </div>
@@ -109,12 +118,19 @@
 import { RouterLink } from 'vue-router';
 import { useUser } from "@stores/UserStore.js";
 export default {
+    data(){
+        return{
+            successToast: false
+        }
+    },
     components:{
         RouterLink
     },
     methods:{
     async register(credentials){
       await useUser().register(credentials)
+      this.successToast = true;
+      await new Promise(r => setTimeout(r, 5000));
       this.$router.push({name: 'login'})
     }
   }
