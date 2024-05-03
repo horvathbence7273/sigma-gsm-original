@@ -49,14 +49,15 @@
                             <input type="text" class="form-control" :placeholder="estimateTime" disabled>
                         </div>
                     </div>
-                    <div v-if="orderedPhones.length == 0" class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <div v-if="filteredOrders.length == 0" class="d-grid gap-2 d-md-flex justify-content-md-end">
                         <button class="btn btn-exit" type="button" v-on:click="logout()">Logout <i
                                 class="bi bi-box-arrow-right"></i></button>
                     </div>
                 </div>
             </div>
+            <div v-if="filteredOrders.length > 0">
             <h2 class="text-center pb-3">My purchases</h2>
-            <div class="row pb-4" v-if="orderedPhones.length > 0" v-for="order in orderedPhones" :key="order.id">
+            <div class="row pb-4" v-for="order in filteredOrders" :key="order.id">
                     <div class="col-md-6 col-sm-12 py-2">
                         <div class="row">
                             <h4>Phone name:</h4>
@@ -74,7 +75,8 @@
                         </div>
                     </div>
             </div>
-            <div v-if="orderedPhones.length > 0" class="d-grid gap-2 d-md-flex justify-content-md-end mb-3 pb-3">
+            </div>
+            <div v-if="filteredOrders.length > 0" class="d-grid gap-2 d-md-flex justify-content-md-end mb-3 pb-3">
                     <button class="btn btn-exit" type="button" v-on:click="logout()">Logout <i class="bi bi-box-arrow-right"></i></button>
             </div>
         </div>
@@ -122,6 +124,9 @@ export default {
     computed: {
         filteredServices() {
             return this.requestedServices.filter((service) => service.user.id === this.user.id);
+        },
+        filteredOrders() {
+            return this.orderedPhones.filter((phone) => phone.user.id === this.user.id);
         },
         estimateTime() {
             return this.filteredServices.reduce((totalTime, service) => {
