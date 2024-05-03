@@ -29,8 +29,7 @@
                 </table>
             </div>
             <button class="btn btn-save" type="button" data-bs-toggle="modal" data-bs-target="#upload"><i class="bi bi-plus-circle-dotted"></i> New Service</button>
-            <div class="modal fade" id="upload" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-            aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal fade" id="upload" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -59,14 +58,13 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-save" @click="uploadService()">Upload</button>
+                        <button type="button" class="btn btn-save"  @click="uploadService()">Upload</button>
                     </div>
                 </div>
             </div>
         </div>
         </div>
-        <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-            aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal fade" id="staticBackdrop" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
