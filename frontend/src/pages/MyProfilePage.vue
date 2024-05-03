@@ -22,7 +22,10 @@
                         </div>
                     </div>
                     <div v-if="user.role === 'admin' && user" class="d-grid gap-2 d-md-flex justify-content-md-start">
-                        <button class="btn btn-edit" type="button"><RouterLink :to="{name: 'admin'}"> Edit data </RouterLink><i class="bi bi-box-arrow-right"></i></button>
+                        <button class="btn btn-edit" type="button">
+                            <RouterLink :to="{ name: 'admin' }"> Edit data </RouterLink><i
+                                class="bi bi-box-arrow-right"></i>
+                        </button>
                     </div>
                 </div>
                 <div class="col-md-6 col-sm-12 py-2">
@@ -40,16 +43,39 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row py-4">
+                    <div class="row py-4 ">
                         <h4>Estimated time:</h4>
                         <div class="input-group flex-nowrap">
                             <input type="text" class="form-control" :placeholder="estimateTime" disabled>
                         </div>
                     </div>
-                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                        <button class="btn btn-exit" type="button" v-on:click="logout()">Logout <i class="bi bi-box-arrow-right"></i></button>
+                    <div v-if="orderedPhones.length == 0" class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button class="btn btn-exit" type="button" v-on:click="logout()">Logout <i
+                                class="bi bi-box-arrow-right"></i></button>
                     </div>
                 </div>
+            </div>
+            <h2 class="text-center pb-3">My purchases</h2>
+            <div class="row pb-4" v-if="orderedPhones.length > 0" v-for="order in orderedPhones" :key="order.id">
+                    <div class="col-md-6 col-sm-12 py-2">
+                        <div class="row">
+                            <h4>Phone name:</h4>
+                            <div class="input-group flex-nowrap">
+                                <input type="text" class="form-control" :placeholder="order.phone.name" disabled>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-12 py-2">
+                        <div class="row">
+                            <h4>Price of the phone:</h4>
+                            <div class="input-group flex-nowrap">
+                                <input type="text" class="form-control" :placeholder="order.phone.price + '$'" disabled>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+            <div v-if="orderedPhones.length > 0" class="d-grid gap-2 d-md-flex justify-content-md-end mb-3 pb-3">
+                    <button class="btn btn-exit" type="button" v-on:click="logout()">Logout <i class="bi bi-box-arrow-right"></i></button>
             </div>
         </div>
     </BaseLayout>
@@ -58,6 +84,7 @@
 import BaseLayout from '@layouts/BaseLayout.vue'
 import { useUser } from '@stores/UserStore.js'
 import { useServiceStore } from '@stores/ServiceStore.js'
+import { usePhoneStore } from '@stores/PhoneStore.js'
 
 export default {
     components: {
@@ -67,11 +94,13 @@ export default {
         return {
             loading: true,
             requestedServices: [],
+            orderedPhones: [],
             user: {}
         }
     },
     async mounted() {
         this.getRequestedServices();
+        this.getOrderedPhones();
         this.user = await useUser().getUser()
     },
     methods: {
@@ -83,6 +112,11 @@ export default {
             const store = useServiceStore();
             await store.getRequestedService();
             this.requestedServices = store.requestedServices;
+        },
+        async getOrderedPhones() {
+            const store = usePhoneStore();
+            await store.getOrderedPhones();
+            this.orderedPhones = store.orderedPhones;
         }
     },
     computed: {

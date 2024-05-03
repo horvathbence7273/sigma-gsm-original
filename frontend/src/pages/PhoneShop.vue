@@ -2,6 +2,7 @@
     <BaseLayout>
         <div class="row mt-3 mx-3">
             <div class="col-md-5 col-sm-2"></div>
+            <div class="col-md-3 col-sm-5"></div>
             <div class="col-md-4 col-sm-5">
                 <div class="input-group">
                     <label class="input-group-text" for="inputGroupSelect01">Sorting</label>

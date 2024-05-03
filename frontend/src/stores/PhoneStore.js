@@ -4,7 +4,9 @@ import { useUser } from '@stores/UserStore.js'
 
 export const usePhoneStore = defineStore('PhoneStore', {
     state(){
-        return{ phones: []
+        return{ 
+            phones: [],
+            orderedPhones: []
         }
     },
     actions:{
@@ -15,6 +17,10 @@ export const usePhoneStore = defineStore('PhoneStore', {
         async getPhone(id){
             const response = await http.get(`phones/${id}`)
             return response.data.data
+        },
+        async getOrderedPhones(){
+            const response = await http.get("phone_user", null, useUser().getAuthData())
+            this.orderedPhones = response.data.data
         },
         async createPhone(phoneData){
             const response = await http.post(`phones`, phoneData, useUser().getAuthData())
