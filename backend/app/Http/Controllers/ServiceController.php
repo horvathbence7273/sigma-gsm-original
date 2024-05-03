@@ -66,8 +66,9 @@ class ServiceController extends Controller
      */
     public function destroy(string $id)
     {
-
+        
         $data = Service::findOrFail($id);
+        Gate::authorize("services.destroy",$data);
         $data->delete();
         return response()->noContent();
     }
