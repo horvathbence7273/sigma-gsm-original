@@ -1,6 +1,30 @@
 <template>
     <BaseLayout>
         <div class="container-fluid bg-grey mt-5 px-5 rounded">
+            <div class="modal fade" id="staticBackdrop" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="staticBackdropLabel">Change your name</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                            <div class="mb-3">
+                                <label for="recipient-name" class="col-form-label">Old name: <b>{{ user.name
+                                    }}</b></label>
+                                <input type="text" class="form-control" id="new-name" placeholder="New name"
+                                    v-model="newName">
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-save" @click="updateName()" data-bs-dismiss="modal">Save changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
             <div class="row px-3 py-2">
                 <h1 class="text-center border-bottom border-black border-3 py-3">My Sigma Profile</h1>
             </div>
@@ -21,11 +45,16 @@
                                 aria-describedby="addon-wrapping" disabled>
                         </div>
                     </div>
-                    <div v-if="user.role === 'admin' && user" class="d-grid gap-2 d-md-flex justify-content-md-start">
-                        <button class="btn btn-edit" type="button">
-                            <RouterLink :to="{ name: 'admin' }"> Edit data </RouterLink><i
-                                class="bi bi-box-arrow-right"></i>
-                        </button>
+                    <div class="button-row">
+                        <div v-if="user.role === 'admin' && user" class="button-start">
+                            <RouterLink :to="{ name: 'admin' }">
+                                <button class="btn btn-edit" type="button">Edit data <i
+                                        class="bi bi-pencil"></i></button>
+                            </RouterLink>
+                        </div>
+                        <div class="button-end">
+                            <button class="btn btn-edit" type="button" data-bs-target="#staticBackdrop" data-bs-toggle="modal">Edit name <i class="bi bi-pencil"></i></button>
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-6 col-sm-12 py-2">
@@ -56,8 +85,8 @@
                 </div>
             </div>
             <div v-if="filteredOrders.length > 0">
-            <h2 class="text-center pb-3">My purchases</h2>
-            <div class="row pb-4" v-for="order in filteredOrders" :key="order.id">
+                <h2 class="text-center pb-3">My purchases</h2>
+                <div class="row pb-4" v-for="order in filteredOrders" :key="order.id">
                     <div class="col-md-6 col-sm-12 py-2">
                         <div class="row">
                             <h4>Phone name:</h4>
@@ -74,10 +103,11 @@
                             </div>
                         </div>
                     </div>
-            </div>
+                </div>
             </div>
             <div v-if="filteredOrders.length > 0" class="d-grid gap-2 d-md-flex justify-content-md-end mb-3 pb-3">
-                    <button class="btn btn-exit" type="button" v-on:click="logout()">Logout <i class="bi bi-box-arrow-right"></i></button>
+                <button class="btn btn-exit" type="button" v-on:click="logout()">Logout <i
+                        class="bi bi-box-arrow-right"></i></button>
             </div>
         </div>
     </BaseLayout>
@@ -97,7 +127,8 @@ export default {
             loading: true,
             requestedServices: [],
             orderedPhones: [],
-            user: {}
+            user: {},
+            newName: ''
         }
     },
     async mounted() {
@@ -119,6 +150,13 @@ export default {
             const store = usePhoneStore();
             await store.getOrderedPhones();
             this.orderedPhones = store.orderedPhones;
+        },
+        async updateName() {
+            const store = useUser();
+            await store.updateUser(this.user.id, {
+                name: this.newName
+            });
+            console.log(this.newName, this.user.id)
         }
     },
     computed: {

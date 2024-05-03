@@ -24,6 +24,10 @@ export const useUser = defineStore('user', {
             const response = await http.get('/users', this.getAuthData())
             return response.data.data
         },
+        async updateUser(id, userData){
+            const response = await http.put(`/users/${id}`,userData, this.getAuthData())
+            return response.data.data
+        },
         async sendUserService(serviceData){
             const response = await http.post("service_user", serviceData, this.getAuthData());
             return response;

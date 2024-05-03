@@ -509,6 +509,13 @@ margin:0% 1%;
 .full-width{
   width: 100%;
 }
+.button-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
 @media (max-width:720px){
 .footer{
 text-align:left;
