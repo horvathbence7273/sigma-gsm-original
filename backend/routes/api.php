@@ -42,6 +42,7 @@ Route::middleware('auth:sanctum')->put('/services/{id}', [ServiceController::cla
 Route::middleware('auth:sanctum')->delete('/services/{id}', [ServiceController::class,"destroy"])->name("services.destroy")->whereNumber("id");
 
 Route::middleware('auth:sanctum')->get('/users', [UserController::class,"getUser"])->name("users.getUser");
+Route::middleware('auth:sanctum')->put('/users/{id}', [UserController::class,"update"])->name("users.update")->whereNumber("id");
 
 Route::post('/service_user', [ServiceUserController::class,"store"])->name("serviceuser.store");
 Route::get('/service_user', [ServiceUserController::class,"index"])->name("serviceuser.index");

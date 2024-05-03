@@ -42,6 +42,10 @@ class AuthServiceProvider extends ServiceProvider
             return $user->role == "admin";
         });
 
+        Gate::define('users.update', function (User $user) {
+            return $user->role == "user" || "admin";
+        });
+
         Gate::define('services.destroy', function (User $user) {
             return $user->role == "admin";
         });
