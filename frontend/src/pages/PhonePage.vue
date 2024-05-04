@@ -5,7 +5,7 @@
             <div class="container bg-white px-5 py-5">
                 <div class="row">
                     <div class="col-lg-4 col-md-12 col-sm-12">
-                    <img src="../assets/images/placeholder.png" width="100%">
+                    <img :src="`/shop/${phone.name}.jpg`" :alt="phone.name" width="100%">
                 </div>
                 <div class="col-lg-8 col-md-12 col-sm-12 py-3 bg-grey">
                     <div class="row">
@@ -91,7 +91,7 @@ export default{
             })
             this.successToast = true;
             }
-        }
+        },
     }
 }
 </script>
