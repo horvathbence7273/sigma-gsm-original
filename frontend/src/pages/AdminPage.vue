@@ -95,11 +95,25 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-save" @click="updateService()" data-bs-dismiss="modal">Save changes</button>
+                        <button type="button" class="btn btn-save" @click="updateService()" data-bs-dismiss="modal">Save
+                            changes</button>
                     </div>
                 </div>
             </div>
         </div>
+            <div class="toast-container position-fixed bottom-0 end-0 p-3">
+                <div class="toast" role="alert" aria-live="assertive" aria-atomic="true"
+                    :class="{ 'show': successToast }">
+                    <div class="toast-header">
+                        <span class="me-auto">Success!</span>
+                        <button type="button" class="btn-close" aria-label="Close"
+                            @click="successToast = false"></button>
+                    </div>
+                    <div class="toast-body bg-success text-white d-flex justify-content-center align-items-center">
+                        {{ toastMsg }}
+                    </div>
+                </div>
+            </div>
     </BaseLayout>
 </template>
 <script>
@@ -119,7 +133,9 @@ export default {
             NewName: '',
             NewDescription: '',
             NewPrice: 0,
-            NewTime: 0
+            NewTime: 0,
+            successToast: false,
+            toastMsg: ''
         }
     },
     components: {
@@ -148,10 +164,13 @@ export default {
                 estimated_time: this.time
             });
             this.successToast = true;
+            this.toastMsg = "You have updated a service"
         },
         async deleteService(id) {
             const serviceStore = useServiceStore();
             await serviceStore.deleteService(id)
+            this.successToast = true;
+            this.toastMsg = "You have deleted a service"
         },
         async uploadService() {
             const ServicerStore = useServiceStore();
@@ -161,6 +180,8 @@ export default {
                 price: this.NewPrice,
                 estimated_time: this.NewTime
             })
+            this.successToast = true;
+            this.toastMsg = "You have uploaded a new service"
         }
     }
 }
