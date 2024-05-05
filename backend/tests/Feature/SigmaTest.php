@@ -2,26 +2,17 @@
 
 namespace Tests\Feature;
 
-use App\Models\Manufacturer;
-use App\Models\Phone;
-use App\Models\Role;
-use App\Models\Service;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Database\Seeders\DatabaseSeeder;
-use Illuminate\Foundation\Testing\WithFaker;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class SigmaTest extends TestCase
 {
     
-    use RefreshDatabase;
 
     public function setUp():void
     {
         parent::setUp();
-        $this->seed(DatabaseSeeder::class);
     }
     public function test_tables_get_loaded(): void
     {
@@ -72,9 +63,7 @@ class SigmaTest extends TestCase
         $response->assertStatus(401);
 
         
-        $userAdmin = User::factory()->create([
-            "role" => "admin"
-        ]);
+        $userAdmin = User::find(1);
 
         $response = $this->actingAs($userAdmin)->postJson("api/services", [
             "name" => 'Backplate Replacement',
@@ -83,6 +72,60 @@ class SigmaTest extends TestCase
             "estimated_time" => 60
         ]);
         $response->assertStatus(201);
+
+        $this->assertDatabaseHas('services', [
+            'name' => 'Backplate Replacement'
+        ]);
+    }
+    public function test_post_to_service_user(): void
+    {
+        $response = $this->postJson("api/service_user", [
+            "user_id" => 5,
+            "service_id" => 3,
+            "phone_name" => "sigmaphone"
+        ]);
+
+        $response->dump();
+
+        $response->assertStatus(201);
+    }
+    public function test_post_to_phone_user(): void
+    {
+        $response = $this->postJson("api/phone_user", [
+            "user_id" => 3,
+            "phone_id" => 8,
+        ]);
+
+        $response->dump();
+
+        $response->assertStatus(201);
+    }
+    public function test_phone_user_returns_correct_phone_id(): void
+    {
+        Sanctum::actingAs(
+            User::factory()->create(),
+            ['*']
+        );
+        $response = $this->getJson('/api/phone_user');
+
+        $response->assertStatus(200);
+
+        $response->assertJsonPath('data.0.phone.id', 8);
+    }
+    public function test_service_user_returns_correct_user_and_service_ids(): void
+    {
+        Sanctum::actingAs(
+            User::factory()->create(),
+            ['*']
+        );
+
+        $response = $this->getJson('/api/service_user');
+
+        $response->assertStatus(200);
+
+        $response->assertJsonPath('data.0.user.id', 5);
+
+        $response->assertJsonPath('data.0.service.id', 3);
     }
 
 }
