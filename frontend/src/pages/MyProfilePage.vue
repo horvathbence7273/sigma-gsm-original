@@ -2,29 +2,30 @@
     <BaseLayout>
         <div class="container-fluid bg-grey mt-5 px-5 rounded">
             <div class="modal fade" id="staticBackdrop" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="staticBackdropLabel">Change your name</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <form>
-                            <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Old name: <b>{{ user.name
-                                    }}</b></label>
-                                <input type="text" class="form-control" id="new-name" placeholder="New name"
-                                    v-model="newName">
-                            </div>
-                        </form>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-save" @click="updateName()" data-bs-dismiss="modal">Save changes</button>
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="staticBackdropLabel">Change your name</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form>
+                                <div class="mb-3">
+                                    <label for="recipient-name" class="col-form-label">Old name: <b>{{ user.name
+                                            }}</b></label>
+                                    <input type="text" class="form-control" id="new-name" placeholder="New name"
+                                        v-model="newName">
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-save" @click="updateName()"
+                                data-bs-dismiss="modal">Save changes</button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
             <div class="row px-3 py-2">
                 <h1 class="text-center border-bottom border-black border-3 py-3">My Sigma Profile</h1>
             </div>
@@ -53,7 +54,8 @@
                             </RouterLink>
                         </div>
                         <div class="button-end">
-                            <button class="btn btn-edit" type="button" data-bs-target="#staticBackdrop" data-bs-toggle="modal">Edit name <i class="bi bi-pencil"></i></button>
+                            <button class="btn btn-edit" type="button" data-bs-target="#staticBackdrop"
+                                data-bs-toggle="modal">Edit name <i class="bi bi-pencil"></i></button>
                         </div>
                     </div>
                 </div>
@@ -110,6 +112,18 @@
                         class="bi bi-box-arrow-right"></i></button>
             </div>
         </div>
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div class="toast" role="alert" aria-live="assertive" aria-atomic="true" :class="{ 'show': successToast }">
+                <div class="toast-header">
+                    <span class="me-auto">Success!</span>
+                    <button type="button" class="btn-close" aria-label="Close" @click="successToast = false"></button>
+                </div>
+                <div class="toast-body bg-success text-white d-flex justify-content-center align-items-center">
+                    You have changed your name.
+                </div>
+            </div>
+        </div>
+        
     </BaseLayout>
 </template>
 <script>
@@ -125,6 +139,7 @@ export default {
     data() {
         return {
             loading: true,
+            successToast: false,
             requestedServices: [],
             orderedPhones: [],
             user: {},
@@ -156,7 +171,7 @@ export default {
             await store.updateUser(this.user.id, {
                 name: this.newName
             });
-            console.log(this.newName, this.user.id)
+            this.successToast = true;
         }
     },
     computed: {

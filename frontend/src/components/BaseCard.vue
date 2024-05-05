@@ -13,9 +13,7 @@ export default{
     },
     methods:{
         async getImagePath(name) {
-            console.log(name)
             const imagePath = await import(`@assets/images/shop/${name}.jpg`);
-            console.log(imagePath.default)
             return imagePath.default;
         }
     }
