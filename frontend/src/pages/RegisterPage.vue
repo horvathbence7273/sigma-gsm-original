@@ -106,7 +106,7 @@
                             <button type="button" class="btn-close" @click="successToast = false" aria-label="Close"></button>
                         </div>
                         <div class="toast-body bg-success text-white d-flex justify-content-center align-items-center" style="height: 150px;">
-                            <span>You have succesfully registered an account! You will be redirected to login in 5 seconds, or click <RouterLink :to="{name: 'login'}" class="loginlink">here </RouterLink>to go now.</span>
+                            <span>You have succesfully registered an account! You will be redirected to the login page.</span>
                         </div>
                     </div>
                 </div> 
@@ -130,7 +130,7 @@ export default {
     async register(credentials){
       await useUser().register(credentials)
       this.successToast = true;
-      await new Promise(r => setTimeout(r, 5000));
+      await new Promise(r => setTimeout(r, 2000));
       this.$router.push({name: 'login'})
     }
   }
