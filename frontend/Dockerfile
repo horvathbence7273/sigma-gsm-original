@@ -1,12 +1,14 @@
 FROM node:20-alpine3.17 as build
 
+RUN corepack enable && corepack prepare pnpm@latest --activate
+
 WORKDIR /app
 
 ADD . .
 
-RUN npm install
+RUN pnpm install
 
-RUN npm run build
+RUN pnpm run build
 
 FROM idomi27/vue-runner as prod
 

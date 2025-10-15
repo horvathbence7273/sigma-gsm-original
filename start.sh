@@ -7,7 +7,7 @@ fi
 if [ -f "frontend/node_modules" ]; then
     echo "frontend/node_modules már létezik!"
 else 
-    docker run -v "$(pwd)/frontend:/app" -it --entrypoint npm idomi27/vue install
+    docker run -v "$(pwd)/frontend:/app" -it --entrypoint pnpm idomi27/vue install
 fi
 
 docker compose up -d
